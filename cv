@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manika Tamang - CV</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      background-color: #fff;
+      padding: 30px 40px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+
+    h1, h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      border-bottom: 2px solid #333;
+      padding-bottom: 5px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+    }
+
+    .section ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .section ul li {
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      margin: 3px 0;
+    }
+
+    .skills span {
+      display: inline-block;
+      background-color: #333;
+      color: #fff;
+      padding: 5px 10px;
+      margin: 5px 5px 0 0;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Manika Tamang</h1>
+    <div class="contact-info section">
+      <p>Bhaktapur, Sallaghari, Nepal</p>
+      <p>📞 9843212371 | ✉️ manikatmg2061@gmail.com</p>
+    </div>
+
+    <div class="section">
+      <h2>Career Objective</h2>
+      <p>Motivated and adaptable professional with experience in hospitality and ongoing IT education, seeking opportunities to contribute strong customer service, technical, and teamwork skills in a dynamic work environment.</p>
+    </div>
+
+    <div class="section">
+      <h2>Education</h2>
+      <ul>
+        <li><strong>BSc.IT (2nd Year)</strong> – ISMT College, started Dec 2024</li>
+        <li><strong>+2, Humanities</strong> – Sharada Secondary School, GPA: 3.02, 2023</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Work Experience</h2>
+      <ul>
+        <li>
+          <strong>Cashier / All-in-One – Steak House (~6–7 months)</strong>
+          <ul>
+            <li>Managed cash transactions and billing efficiently</li>
+            <li>Assisted customers with inquiries and orders</li>
+            <li>Maintained cleanliness and organization of the workplace</li>
+            <li>Supported teamwork in daily operations</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section skills">
+      <h2>Skills</h2>
+      <span>Customer Service</span>
+      <span>Teamwork & Collaboration</span>
+      <span>Basic Computer Skills</span>
+      <span>Strong Communication</span>
+      <span>Quick Learner</span>
+      <span>Energetic & Proactive</span>
+      <span>Confident in Interpersonal Interactions</span>
+      <span>Taekwondo Player</span>
+    </div>
+
+    <div class="section">
+      <h2>Languages</h2>
+      <ul>
+        <li>Nepali – Good</li>
+        <li>English – Good</li>
+        <li>Hindi – Good</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>Certifications & Training</h2>
+      <ul>
+        <li>Completed Hospitality Training</li>
+        <li>Ongoing IT courses at college</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

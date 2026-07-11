@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Boundless Moments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Gallery Specific Styles */
+        .gallery-hero {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('images/wedding1.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .gallery-hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .gallery-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .gallery-filters {
+            text-align: center;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .gallery-filters button {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .gallery-filters button:hover,
+        .gallery-filters button.active {
+            background: var(--gold);
+            color: var(--black);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 50px 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-category {
+            background: rgba(212, 175, 55, 0.9);
+            color: var(--black);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .gallery-count {
+            text-align: center;
+            margin: 30px 0;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .gallery-count span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        .load-more {
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .gallery-item p {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            color: white;
+            font-size: 0.9rem;
+            margin: 0;
+            z-index: 2;
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">BM</div>
+                <div class="logo-text">
+                    <span>Boundless Moments</span>
+                    <span>PHOTOGRAPHY</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="portfolio.html">Portfolio</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="skills.html">Experience</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin.html" class="btn-secondary" style="padding: 8px 20px;">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Gallery Hero -->
+    <section class="gallery-hero">
+        <div class="container">
+            <h1>Our Gallery</h1>
+            <p>A collection of our finest work, showcasing the beauty and emotion captured through our lens.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Filters -->
+            <div class="gallery-filters">
+                <button class="active" data-filter="all">All Photos</button>
+                <button data-filter="wedding">Wedding</button>
+                <button data-filter="portrait">Portrait</button>
+                <button data-filter="event">Events</button>
+                <button data-filter="nature">Nature</button>
+                <button data-filter="adventure">Adventure</button>
+                <button data-filter="animals">Animals</button>
+            </div>
+            
+            <!-- Photo Count -->
+            <div class="gallery-count">
+                Showing <span id="photoCount">42</span> photos in gallery
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <!-- Wedding Photos -->
+                <div class="gallery-item" data-category="wedding">
+                    <img src="Wedding.jpeg" alt="Beautiful wedding ceremony">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Elegant wedding photography</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="wedding">
+                    <img src="wedding1.jpeg" alt="Wedding couple portrait">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Romantic couple moments</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="wedding">
+                    <img src="wedding2.jpg" alt="Traditional wedding">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Cultural wedding traditions</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="wedding">
+                    <img src="wedding3.jpg" alt="Wedding decorations">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Beautiful wedding details</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="wedding">
+                    <img src="wedding4.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="nepali wedding.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+              <div class="gallery-item" data-category="wedding">
+                    <img src="nepali wedding1.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="nepali wedding2.webp" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="nepali wedding3.webp" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="nepali wedding4.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="nepaliwedding5.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="nepaliweeding6.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="tamang weeding.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="tamangwedding.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="Decor.jpg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="Decor1.avif" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                 <div class="gallery-item" data-category="wedding">
+                    <img src="decor2.jpeg" alt="Wedding celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Wedding</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration moments</p>
+                    </div>
+                </div>
+
+                
+                <!-- Event Photos -->
+                <div class="gallery-item" data-category="event">
+                    <img src="spcial day.jpg" alt="Special day celebration">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Birthday Celebration</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="event">
+                    <img src="Specialday1.jpg" alt="Event photography">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Special Day Event</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="event">
+                    <img src="specialday2.jpg" alt="Celebration event">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration Event</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="event">
+                    <img src="special day3.jpg" alt="Special occasion">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Special Occasion</p>
+                    </div>
+                </div>
+                
+                      <div class="gallery-item" data-category="event">
+                    <img src="me.jpg" alt="Special occasion">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Special Occasion</p>
+                    </div>
+                </div>
+
+                     
+                <div class="gallery-item" data-category="event">
+                    <img src="event.jpg" alt="Corporate event">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Professional events</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="event">
+                    <img src="event1.jpg" alt="Social event">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Memorable occasions</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="event">
+                    <img src="event2.jpg" alt="Professional event">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Event coverage</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="event">
+                    <img src="event3.jpg" alt="Celebration event">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Celebration Event</p>
+                    </div>
+                </div>
+                
+                <!-- Festival Photos -->
+                <div class="gallery-item" data-category="event">
+                    <img src="holi.jpg" alt="Festival of Colors">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Holi celebration</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="event">
+                    <img src="holi1.jpg" alt="Color festival">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Event</span>
+                        <p style="color: white; font-size: 0.9rem;">Colorful festival</p>
+                    </div>
+                </div>
+                
+                <!-- Portrait Photos -->
+                <div class="gallery-item" data-category="portrait">
+                    <img src="Manika.jpg" alt="Portrait photography">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Portrait</span>
+                        <p style="color: white; font-size: 0.9rem;">Professional portrait</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="portrait">
+                    <img src="manika2.jpg" alt="Photographer portrait">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Portrait</span>
+                        <p style="color: white; font-size: 0.9rem;">Creative portrait</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="portrait">
+                    <img src="My photo4.jpg" alt="Photographer portrait">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Portrait</span>
+                        <p style="color: white; font-size: 0.9rem;">Creative portrait</p>
+                    </div>
+                </div>
+                 
+                <div class="gallery-item" data-category="portrait">
+                    <img src="Kopila.jpg" alt="Photographer portrait">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Portrait</span>
+                        <p style="color: white; font-size: 0.9rem;">Creative portrait</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="portrait">
+                    <img src="manika1.jpg" alt="Photographer portrait">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Portrait</span>
+                        <p style="color: white; font-size: 0.9rem;">Creative portrait</p>
+                    </div>
+                </div>
+
+
+                
+                <!-- Nature Photos -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="himal1.jpg" alt="Himalayan mountains">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Himalayan beauty</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="himal2.jpg" alt="Mountain landscape">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Mountain scenery</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="himalaya.jpg" alt="Himalayan range">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Majestic peaks</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="himal.jpg" alt="Himalayan view">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Panoramic view</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="nature.webp" alt="Natural landscape">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Natural beauty</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="flowers.jpg" alt="Flower photography">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Floral beauty</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="flowers-scaled.jpg" alt="Flowers close-up">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Close-up flowers</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="pond.jpg" alt="Pond reflection">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Reflections</p>
+                    </div>
+                </div>
+                
+                <!-- Sunset Photos -->
+                <div class="gallery-item" data-category="nature">
+                    <img src="sun.jpg" alt="Sunset photography">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Golden hour</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="sunset.jpg" alt="Sun photography">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Sun rays</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="sky.jpg" alt="Sky photography">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Sky patterns</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="sunset2.webp" alt="Sunset view">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Evening sky</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="nature">
+                    <img src="sunset1.jpg" alt="Sunset horizon">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Nature</span>
+                        <p style="color: white; font-size: 0.9rem;">Horizon view</p>
+                    </div>
+                </div>
+                
+                <!-- Adventure Photos -->
+                <div class="gallery-item" data-category="adventure">
+                    <img src="adventure.jpg" alt="Adventure rafting">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">River rafting</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="adventure">
+                    <img src="adventure1.jpg" alt="Adventure photography">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Outdoor adventure</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="adventure">
+                    <img src="adventure2.jpg" alt="Adventure sports">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Extreme sports</p>
+                    </div>
+                </div>
+                        
+                <div class="gallery-item" data-category="adventure">
+                    <img src="adventure4.jpeg" alt="Adventure sports">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Extreme sports</p>
+                    </div>
+                </div>
+
+
+                  <div class="gallery-item" data-category="adventure">
+                    <img src="adventure5.jpg" alt="Adventure sports">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Extreme sports</p>
+                    </div>
+                </div>
+                       
+                <div class="gallery-item" data-category="adventure">
+                    <img src="adventure6.jpeg" alt="Adventure sports">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Extreme sports</p>
+                    </div>
+                </div>
+                         
+                <div class="gallery-item" data-category="adventure">
+                    <img src="adventure3.avif" alt="Adventure sports">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Extreme sports</p>
+                    </div>
+                </div>
+
+                       <div class="gallery-item" data-category="adventure">
+                    <img src="Adventure7.jpg" alt="Adventure sports">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Extreme sports</p>
+                    </div>
+                </div>
+                         
+                 <div class="gallery-item" data-category="adventure">
+                    <img src="adventure8.jpg" alt="Adventure sports">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">Adventure</span>
+                        <p style="color: white; font-size: 0.9rem;">Extreme sports</p>
+                    </div>
+                </div>
+
+            
+                 <!-- Animal Photos -->
+<div class="gallery-item" data-category="animals">
+    <img src="Animal1.jpg" alt="Wild animal">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">Wildlife photography</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="racoon-wild-animal-photograph_.avif" alt="Wild animal photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">Wild raccoon</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="puppy.jpg" alt="Puppy photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">Cute puppy</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="puppy2.jpg" alt="Dog photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">Dog portrait</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="puppy1.jpg" alt="Dog photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">Pet photography</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="Animal.jpg" alt="animal photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">animal photography</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="animal2.webp" alt="animal photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">animal photography</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="animal3.webp" alt="Dog photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">Pet photography</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="animal4.webp" alt="Dog photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">animal photography</p>
+    </div>
+</div>
+
+<div class="gallery-item" data-category="animals">
+    <img src="Animal5.webp" alt="animal photography">
+    <div class="gallery-overlay">
+        <span class="gallery-category">Animals</span>
+        <p style="color: white; font-size: 0.9rem;">animal photography</p>
+    </div>
+</div>
+                   
+            <!-- Load More Button -->
+            <div class="load-more">
+                <button class="btn btn-primary" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Photos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div class="logo-icon">BM</div>
+                        <div class="logo-text">
+                            <span>Boundless Moments</span>
+                            <span>PHOTOGRAPHY</span>
+                        </div>
+                    </div>
+                    <p>Professional photography studio specializing in weddings, portraits, and events. Capturing timeless memories with artistic excellence.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="portfolio.html"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                            <li><a href="skills.html"><i class="fas fa-chevron-right"></i> Experience</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> Suryabinayak, Bhaktapur, Nepal</p>
+                        <p><i class="fas fa-phone"></i> 9803112296</p>
+                        <p><i class="fas fa-envelope"></i> info@boundlessmoments.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 7:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="#"><i class="fas fa-camera"></i> Wedding Photography</a></li>
+                            <li><a href="#"><i class="fas fa-user"></i> Portrait Sessions</a></li>
+                            <li><a href="#"><i class="fas fa-calendar-alt"></i> Event Coverage</a></li>
+                            <li><a href="#"><i class="fas fa-briefcase"></i> Commercial Photography</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Boundless Moments Photography. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+    <script>
+    // Gallery filter functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterButtons = document.querySelectorAll('.gallery-filters button');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const photoCount = document.getElementById('photoCount');
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        
+        let currentFilter = 'all';
+        let visibleItems = 12;
+        const totalItems = galleryItems.length;
+        
+        // Update photo count
+        photoCount.textContent = totalItems;
+        
+        // Show all items initially
+        function showAllItems() {
+            galleryItems.forEach(item => {
+                item.style.display = 'block';
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0)';
+            });
+            photoCount.textContent = totalItems;
+        }
+        
+        // Filter functionality
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get filter value
+                currentFilter = button.getAttribute('data-filter');
+                visibleItems = 12;
+                
+                // Filter items
+                let filteredItems = [];
+                let visibleCount = 0;
+                
+                galleryItems.forEach((item, index) => {
+                    const category = item.getAttribute('data-category');
+                    
+                    if (currentFilter === 'all' || category.toLowerCase() === currentFilter.toLowerCase()) {
+                        filteredItems.push(item);
+                        
+                        if (visibleCount < visibleItems) {
+                            item.style.display = 'block';
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                            visibleCount++;
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+                
+                // Update count
+                photoCount.textContent = filteredItems.length;
+                
+                // Show/hide load more button
+                if (filteredItems.length > visibleItems) {
+                    loadMoreBtn.style.display = 'inline-flex';
+                } else {
+                    loadMoreBtn.style.display = 'none';
+                }
+            });
+        });
+        
+        // Load more functionality
+        loadMoreBtn.addEventListener('click', () => {
+            visibleItems += 12;
+            let shownCount = 0;
+            
+            galleryItems.forEach((item) => {
+                const category = item.getAttribute('data-category');
+                
+                if (currentFilter === 'all' || category.toLowerCase() === currentFilter.toLowerCase()) {
+                    if (shownCount < visibleItems) {
+                        item.style.display = 'block';
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                        shownCount++;
+                    }
+                }
+            });
+            
+            // Count filtered items
+            let filteredCount = 0;
+            galleryItems.forEach(item => {
+                const category = item.getAttribute('data-category');
+                if (currentFilter === 'all' || category.toLowerCase() === currentFilter.toLowerCase()) {
+                    filteredCount++;
+                }
+            });
+            
+            // Hide load more button if all items are shown
+            if (visibleItems >= filteredCount) {
+                loadMoreBtn.style.display = 'none';
+            }
+            
+            // Smooth scroll to newly loaded items
+            setTimeout(() => {
+                const visibleItems = document.querySelectorAll('.gallery-item[style*="block"]');
+                if (visibleItems.length > 0) {
+                    visibleItems[visibleItems.length - 1].scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'nearest' 
+                    });
+                }
+            }, 300);
+        });
+        
+        // Initialize - show all items
+        showAllItems();
+        filterButtons[0].classList.add('active');
+    });
+</script>
+
+
+
+
+
+</body>
+</html>

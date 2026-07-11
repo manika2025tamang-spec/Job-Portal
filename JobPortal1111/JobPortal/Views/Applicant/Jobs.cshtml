@@ -1,0 +1,343 @@
+﻿@model List<JobPortal.EntityModel.JobDescription>
+@{
+    ViewData["Title"] = "Browse Jobs";
+    Layout = "~/Views/Shared/_ApplicantLayout.cshtml";
+}
+<style>
+    .jobs-page-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 24px;
+    }
+
+        .jobs-page-top .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            color: #6366F1;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .jobs-page-top h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            margin: 0 0 4px;
+        }
+
+        .jobs-page-top p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+    .jobs-count-badge {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 16px;
+        background: rgba(99,102,241,0.08);
+        border: 1px solid rgba(99,102,241,0.18);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #6366F1;
+    }
+
+    .job-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .job-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #6366F1, #A78BFA);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .job-card:hover {
+            border-color: rgba(99,102,241,0.3);
+            transform: translateX(3px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+            .job-card:hover::before {
+                opacity: 1;
+            }
+
+    .job-card-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .job-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        background: rgba(99,102,241,0.1);
+        border: 1px solid rgba(99,102,241,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6366F1;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .job-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 6px;
+    }
+
+    .job-tags {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .job-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+        .job-tag i {
+            font-size: 11px;
+            color: #6366F1;
+        }
+
+    .btn-apply-now {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 22px;
+        background: linear-gradient(135deg, #6366F1, #A78BFA);
+        color: white;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+        white-space: nowrap;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-apply-now:hover {
+            transform: translateY(-1px);
+            color: white;
+            text-decoration: none;
+        }
+
+    .pagination-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+    }
+
+    .page-info {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+        .page-info span {
+            color: #6366F1;
+            font-weight: 700;
+        }
+
+    .page-buttons {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .page-btn {
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: var(--bg-surface);
+        color: var(--text-secondary);
+        transition: all 0.2s;
+    }
+
+        .page-btn:hover {
+            border-color: #6366F1;
+            color: #6366F1;
+            background: rgba(99,102,241,0.08);
+            text-decoration: none;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, #6366F1, #A78BFA);
+            color: white;
+            border-color: transparent;
+        }
+
+    .page-btn-arrow {
+        padding: 0 12px;
+        width: auto;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .jobs-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+        background: var(--bg-card);
+        border: 1px dashed var(--border);
+        border-radius: 20px;
+        text-align: center;
+        gap: 12px;
+    }
+
+        .jobs-empty .e-icon {
+            width: 68px;
+            height: 68px;
+            background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #6366F1;
+        }
+
+        .jobs-empty h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .jobs-empty p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+</style>
+
+@if (TempData["Error"] != null)
+{
+    <div style="padding:12px 16px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);border-radius:10px;color:#F59E0B;margin-bottom:16px;">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="jobs-page-top">
+    <div>
+        <div class="eyebrow">Opportunities</div>
+        <h1>Browse Jobs</h1>
+        <p>Find and apply for your dream job in Nepal</p>
+    </div>
+    <div class="jobs-count-badge">
+        <i class="fa fa-briefcase"></i> @ViewBag.TotalJobs jobs available
+    </div>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="job-list">
+        @foreach (var job in Model)
+        {
+            <div class="job-card">
+                <div class="job-card-left">
+                    <div class="job-icon"><i class="fa fa-briefcase"></i></div>
+                    <div>
+                        <div class="job-title">@job.Position</div>
+                        <div class="job-tags">
+                            <span class="job-tag"><i class="fa fa-tag"></i>@job.SubCategory</span>
+                            <span class="job-tag"><i class="fa fa-money-bill"></i>Rs. @job.Salary</span>
+                            <span class="job-tag"><i class="fa fa-users"></i>@job.NoOfVacancy vacancies</span>
+                            <span class="job-tag"><i class="fa fa-calendar"></i>Deadline: @job.EndDate.ToString("MMM dd, yyyy")</span>
+                        </div>
+                    </div>
+                </div>
+                <a asp-controller="Applicant" asp-action="Apply" asp-route-id="@job.JobDescriptionId" class="btn-apply-now">
+                    <i class="fa fa-paper-plane"></i> Apply Now
+                </a>
+            </div>
+        }
+    </div>
+
+    @if (ViewBag.TotalPages > 1)
+    {
+        <div class="pagination-wrap">
+            <div class="page-info">
+                Page <span>@ViewBag.CurrentPage</span> of <span>@ViewBag.TotalPages</span>
+                &nbsp;·&nbsp; <span>@ViewBag.TotalJobs</span> total jobs
+            </div>
+            <div class="page-buttons">
+                @if (ViewBag.CurrentPage > 1)
+                {
+                    <a asp-controller="Applicant" asp-action="Jobs" asp-route-page="@(ViewBag.CurrentPage - 1)" class="page-btn page-btn-arrow">
+                        <i class="fa fa-chevron-left"></i> Prev
+                    </a>
+                }
+                @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                {
+                    <a asp-controller="Applicant" asp-action="Jobs" asp-route-page="@i"
+                       class="page-btn @(i == ViewBag.CurrentPage ? "active" : "")">@i</a>
+                }
+                @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                {
+                    <a asp-controller="Applicant" asp-action="Jobs" asp-route-page="@(ViewBag.CurrentPage + 1)" class="page-btn page-btn-arrow">
+                        Next <i class="fa fa-chevron-right"></i>
+                    </a>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="jobs-empty">
+        <div class="e-icon"><i class="fa fa-briefcase"></i></div>
+        <h3>No jobs available right now</h3>
+        <p>Check back later for new opportunities</p>
+    </div>
+}

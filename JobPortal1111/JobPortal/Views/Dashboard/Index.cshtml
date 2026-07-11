@@ -1,0 +1,674 @@
+﻿@using JobPortal.EntityModel
+@{
+    Layout = "_DashboardLayout";
+
+    var recentJobs = ViewBag.RecentJobs as List<JobDescription> ?? new List<JobDescription>();
+    var recentApplications = ViewBag.RecentApplications as List<JobApplication> ?? new List<JobApplication>();
+
+    int totalApplications = ViewBag.TotalApplications ?? 0;
+    int pendingCount = ViewBag.PendingCount ?? 0;
+    int acceptedCount = ViewBag.AcceptedCount ?? 0;
+    int rejectedCount = ViewBag.RejectedCount ?? 0;
+
+    int pendingPct = totalApplications > 0 ? (int)Math.Round((double)pendingCount / totalApplications * 100) : 0;
+    int acceptedPct = totalApplications > 0 ? (int)Math.Round((double)acceptedCount / totalApplications * 100) : 0;
+    int rejectedPct = totalApplications > 0 ? (int)Math.Round((double)rejectedCount / totalApplications * 100) : 0;
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+    }
+
+        .page-header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .page-header p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+    .btn-post {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #3B82F6, #8B5CF6);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s;
+        box-shadow: 0 4px 15px rgba(59,130,246,0.3);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-post:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59,130,246,0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+    /* KPI CARDS */
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .kpi-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.2s;
+    }
+
+        .kpi-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+        }
+
+        .kpi-card.k1::before {
+            background: linear-gradient(90deg, #3B82F6, #6366F1);
+        }
+
+        .kpi-card.k2::before {
+            background: linear-gradient(90deg, #10B981, #34D399);
+        }
+
+        .kpi-card.k3::before {
+            background: linear-gradient(90deg, #F59E0B, #FCD34D);
+        }
+
+        .kpi-card.k4::before {
+            background: linear-gradient(90deg, #F43F5E, #FB7185);
+        }
+
+    .kpi-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    .kpi-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .kpi-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+    }
+
+    .kpi-card.k1 .kpi-icon {
+        background: rgba(59,130,246,0.15);
+        color: #3B82F6;
+    }
+
+    .kpi-card.k2 .kpi-icon {
+        background: rgba(16,185,129,0.15);
+        color: #10B981;
+    }
+
+    .kpi-card.k3 .kpi-icon {
+        background: rgba(245,158,11,0.15);
+        color: #F59E0B;
+    }
+
+    .kpi-card.k4 .kpi-icon {
+        background: rgba(244,63,94,0.15);
+        color: #F43F5E;
+    }
+
+    .kpi-number {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--text-primary);
+        letter-spacing: -1px;
+        line-height: 1;
+        margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+        font-size: 11.5px;
+        color: var(--text-muted);
+    }
+
+    /* CONTENT GRID */
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+    .panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .panel-link {
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 5px 12px;
+        background: rgba(59,130,246,0.1);
+        border-radius: 8px;
+        transition: all 0.2s;
+    }
+
+        .panel-link:hover {
+            background: rgba(59,130,246,0.2);
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+    .panel-body {
+        padding: 8px 0;
+    }
+
+    /* JOB ROW */
+    .job-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 22px;
+        transition: background 0.15s;
+    }
+
+        .job-row:hover {
+            background: var(--bg-hover);
+        }
+
+    .job-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .job-thumb {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(59,130,246,0.1);
+        border: 1px solid rgba(59,130,246,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .job-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 3px;
+    }
+
+    .job-meta {
+        font-size: 11.5px;
+        color: var(--text-muted);
+    }
+
+    .status-pill {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .pill-active {
+        background: rgba(16,185,129,0.12);
+        color: #10B981;
+        border: 1px solid rgba(16,185,129,0.2);
+    }
+
+    .pill-closed {
+        background: rgba(244,63,94,0.1);
+        color: #F43F5E;
+        border: 1px solid rgba(244,63,94,0.2);
+    }
+
+    /* QUICK ACTIONS */
+    .qa-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 16px;
+    }
+
+    .qa-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 18px 10px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-decoration: none;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-weight: 600;
+        transition: all 0.2s;
+        text-align: center;
+    }
+
+        .qa-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--accent);
+            background: rgba(59,130,246,0.05);
+            text-decoration: none;
+            transform: translateY(-2px);
+        }
+
+        .qa-btn .qa-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            margin-bottom: 2px;
+        }
+
+    /* BOTTOM GRID */
+    .bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    /* ACTIVITY */
+    .activity-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 22px;
+        transition: background 0.15s;
+    }
+
+        .activity-row:hover {
+            background: var(--bg-hover);
+        }
+
+    .activity-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(59,130,246,0.12);
+        border: 1px solid rgba(59,130,246,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--accent);
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    .activity-text {
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        line-height: 1.55;
+    }
+
+        .activity-text strong {
+            color: var(--text-primary);
+        }
+
+    .activity-time {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 3px;
+    }
+
+    .status-tag {
+        display: inline-block;
+        padding: 1px 7px;
+        border-radius: 6px;
+        font-size: 10.5px;
+        font-weight: 600;
+    }
+
+    .tag-pending {
+        background: rgba(245,158,11,0.12);
+        color: #F59E0B;
+    }
+
+    .tag-accepted {
+        background: rgba(16,185,129,0.12);
+        color: #10B981;
+    }
+
+    .tag-rejected {
+        background: rgba(244,63,94,0.1);
+        color: #F43F5E;
+    }
+
+    /* STATUS OVERVIEW */
+    .stat-row {
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+    .stat-row-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+
+    .stat-row-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        font-weight: 500;
+    }
+
+    .stat-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+
+    .stat-pct {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .bar-track {
+        height: 6px;
+        background: var(--bg-surface);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        height: 100%;
+        border-radius: 10px;
+        transition: width 0.8s ease;
+    }
+
+    .empty-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        color: var(--text-muted);
+        font-size: 13px;
+        gap: 10px;
+        text-align: center;
+    }
+
+        .empty-box i {
+            font-size: 32px;
+            opacity: 0.3;
+        }
+</style>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <div>
+        <h1>Good morning 👋</h1>
+        <p>Here's what's happening with your jobs today.</p>
+    </div>
+    <a asp-controller="JobDescription" asp-action="Create" class="btn-post">
+        <i class="fa fa-plus"></i> Post New Job
+    </a>
+</div>
+
+<!-- KPI CARDS -->
+<div class="kpi-grid">
+    <div class="kpi-card k1">
+        <div class="kpi-top">
+            <div class="kpi-label">Jobs Posted</div>
+            <div class="kpi-icon"><i class="fa fa-briefcase"></i></div>
+        </div>
+        <div class="kpi-number">@ViewBag.TotalJobs</div>
+        <div class="kpi-sub">All time</div>
+    </div>
+    <div class="kpi-card k2">
+        <div class="kpi-top">
+            <div class="kpi-label">Applications</div>
+            <div class="kpi-icon"><i class="fa fa-file-lines"></i></div>
+        </div>
+        <div class="kpi-number">@ViewBag.TotalApplications</div>
+        <div class="kpi-sub">All time</div>
+    </div>
+    <div class="kpi-card k3">
+        <div class="kpi-top">
+            <div class="kpi-label">Active Listings</div>
+            <div class="kpi-icon"><i class="fa fa-circle-check"></i></div>
+        </div>
+        <div class="kpi-number">@ViewBag.ActiveJobs</div>
+        <div class="kpi-sub">Currently open</div>
+    </div>
+    <div class="kpi-card k4">
+        <div class="kpi-top">
+            <div class="kpi-label">Hired</div>
+            <div class="kpi-icon"><i class="fa fa-user-check"></i></div>
+        </div>
+        <div class="kpi-number">@ViewBag.HiredThisMonth</div>
+        <div class="kpi-sub">This month</div>
+    </div>
+</div>
+
+<!-- MIDDLE ROW -->
+<div class="content-grid">
+    <!-- Recent Jobs -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">Recent Job Listings</div>
+            <a asp-controller="JobDescription" asp-action="Index" class="panel-link">View all</a>
+        </div>
+        <div class="panel-body">
+            @if (recentJobs.Any())
+            {
+                @foreach (var job in recentJobs)
+                {
+                    bool isActive = job.EndDate >= DateTime.Now;
+                    <div class="job-row">
+                        <div class="job-left">
+                            <div class="job-thumb"><i class="fa fa-briefcase"></i></div>
+                            <div>
+                                <div class="job-name">@job.Position</div>
+                                <div class="job-meta"><i class="fa fa-calendar me-1"></i>Deadline: @job.EndDate.ToString("MMM dd, yyyy")</div>
+                            </div>
+                        </div>
+                        @if (isActive)
+                        {
+                            <span class="status-pill pill-active">Active</span>
+                        }
+                        else
+                        {
+                            <span class="status-pill pill-closed">Closed</span>
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-box">
+                    <i class="fa fa-briefcase"></i>
+                    No jobs posted yet.<br>
+                    <a asp-controller="JobDescription" asp-action="Create" style="color:var(--accent);font-weight:600;text-decoration:none;">Post your first job</a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">Quick Actions</div>
+        </div>
+        <div class="qa-grid">
+            <a asp-controller="JobDescription" asp-action="Create" class="qa-btn">
+                <div class="qa-icon" style="background:rgba(59,130,246,0.1);color:#3B82F6;"><i class="fa fa-plus"></i></div>
+                Post a Job
+            </a>
+            <a asp-controller="Organization" asp-action="Index" class="qa-btn">
+                <div class="qa-icon" style="background:rgba(16,185,129,0.1);color:#10B981;"><i class="fa fa-building"></i></div>
+                Organization
+            </a>
+            <a asp-controller="Category" asp-action="Index" class="qa-btn">
+                <div class="qa-icon" style="background:rgba(245,158,11,0.1);color:#F59E0B;"><i class="fa fa-tags"></i></div>
+                Categories
+            </a>
+            <a asp-controller="Vendor" asp-action="Index" class="qa-btn">
+                <div class="qa-icon" style="background:rgba(244,63,94,0.1);color:#F43F5E;"><i class="fa fa-store"></i></div>
+                Vendors
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- BOTTOM ROW -->
+<div class="bottom-grid">
+    <!-- Recent Applications -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">Recent Applications</div>
+        </div>
+        <div class="panel-body">
+            @if (recentApplications.Any())
+            {
+                @foreach (var app in recentApplications)
+                {
+                    string tagClass = app.Status == "Accepted" ? "tag-accepted" : app.Status == "Rejected" ? "tag-rejected" : "tag-pending";
+                    <div class="activity-row">
+                        <div class="activity-avatar"><i class="fa fa-user"></i></div>
+                        <div>
+                            <div class="activity-text">
+                                Applied for <strong>@app.JobDescription?.Position</strong>
+                                <span class="status-tag @tagClass">@app.Status</span>
+                            </div>
+                            <div class="activity-time">@app.AppliedDate.ToString("MMM dd, yyyy • hh:mm tt")</div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-box">
+                    <i class="fa fa-inbox"></i>
+                    No applications yet.
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Application Status Overview -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="panel-title">Application Overview</div>
+        </div>
+        @if (totalApplications > 0)
+        {
+            <div class="stat-row">
+                <div class="stat-row-top">
+                    <div class="stat-row-label">
+                        <div class="stat-dot" style="background:#F59E0B;"></div>
+                        Pending Review
+                    </div>
+                    <div class="stat-pct">@pendingPct%</div>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width:@pendingPct%;background:#F59E0B;"></div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-row-top">
+                    <div class="stat-row-label">
+                        <div class="stat-dot" style="background:#10B981;"></div>
+                        Accepted
+                    </div>
+                    <div class="stat-pct">@acceptedPct%</div>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width:@acceptedPct%;background:#10B981;"></div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-row-top">
+                    <div class="stat-row-label">
+                        <div class="stat-dot" style="background:#F43F5E;"></div>
+                        Rejected
+                    </div>
+                    <div class="stat-pct">@rejectedPct%</div>
+                </div>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width:@rejectedPct%;background:#F43F5E;"></div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-box">
+                <i class="fa fa-chart-bar"></i>
+                No application data yet.
+            </div>
+        }
+    </div>
+</div>

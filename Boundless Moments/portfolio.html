@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Boundless Moments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Portfolio Specific Styles */
+        .portfolio-hero {
+            padding: 150px 0 80px;
+            text-align: center;
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('images/himal.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .portfolio-hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .portfolio-hero p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+        
+        .portfolio-filters {
+            text-align: center;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .portfolio-filters button {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .portfolio-filters button:hover,
+        .portfolio-filters button.active {
+            background: var(--gold);
+            color: var(--black);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .portfolio-item {
+            background: var(--medium-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-content {
+            padding: 25px;
+        }
+        
+        .portfolio-content h3 {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .portfolio-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .portfolio-category {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--light-gold);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">BM</div>
+                <div class="logo-text">
+                    <span>Boundless Moments</span>
+                    <span>PHOTOGRAPHY</span>
+                </div>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="portfolio.html" class="active">Portfolio</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="skills.html">Experience</a>
+                <a href="contact.html">Contact</a>
+                <a href="admin.html" class="btn-secondary" style="padding: 8px 20px;">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Portfolio Hero -->
+    <section class="portfolio-hero">
+        <div class="container">
+            <h1>Our Portfolio</h1>
+            <p>Explore our photography journey through past and current projects, capturing timeless moments with creativity and professionalism.</p>
+        </div>
+    </section>
+
+    <!-- Portfolio Content -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Filters -->
+            <div class="portfolio-filters">
+                <button class="active" data-filter="all">All Projects</button>
+                <button data-filter="current">Current Projects</button>
+                <button data-filter="wedding">Wedding</button>
+                <button data-filter="portrait">Portrait</button>
+                <button data-filter="event">Events</button>
+                <button data-filter="nature">Nature</button>
+                <button data-filter="adventure">Adventure</button>
+                <button data-filter="commercial">Commercial</button>
+            </div>
+            
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid">
+                <!-- Current Projects -->
+                 <div class="portfolio-item" data-category="nature">
+                    <img src="sunset2.webp" alt="Sunset photography">
+                    <div class="portfolio-content">
+                        <h3>Sunset Photography</h3>
+                        <p>Golden-hour sunsets captured in earlier projects with warm colors and calm beauty.</p>
+                        <span class="portfolio-category">current project</span>
+                
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="current wedding">
+                    <img src="Wedding.jpeg" alt="Wedding photography">
+                    <div class="portfolio-content">
+                        <h3>Wedding Photography</h3>
+                        <p>Our latest wedding projects showcasing love, emotions, traditions, and beautiful ceremonies.</p>
+                        <span class="portfolio-category">Current Project</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="current event">
+                    <img src="event2.jpg" alt="Event photography">
+                    <div class="portfolio-content">
+                        <h3>Professional Events</h3>
+                        <p>Recent coverage of social and corporate events with professional photography services.</p>
+                        <span class="portfolio-category">Current Project</span>
+                    </div>
+                </div>
+                
+                <!-- Past Projects -->
+                <div class="portfolio-item" data-category="portrait">
+                    <img src="portrait.jpg" alt="Portrait photography">
+                    <div class="portfolio-content">
+                        <h3>Portrait Photography</h3>
+                        <p>Earlier portrait work reflecting personality, confidence, and authentic expressions.</p>
+                        <span class="portfolio-category">Portrait Photography</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="event">
+                    <img src="spcial day.jpg" alt="Special day celebration">
+                    <div class="portfolio-content">
+                        <h3>A Special Day</h3>
+                        <p>Past birthday and personal celebration photography capturing joyful moments.</p>
+                        <span class="portfolio-category">Event Photography</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="nature">
+                    <img src="flowers.jpg" alt="Nature photography">
+                    <div class="portfolio-content">
+                        <h3>Nature & Landscape</h3>
+                        <p>Nature photography highlighting scenic beauty, natural light, and environmental art.</p>
+                        <span class="portfolio-category">Nature Photography</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="nature">
+                    <img src="himal2.jpg" alt="Himalayan photography">
+                    <div class="portfolio-content">
+                        <h3>Himalayan Views</h3>
+                        <p>Past Himalayan photography capturing majestic mountain ranges and serene landscapes.</p>
+                        <span class="portfolio-category">Nature Photography</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="nature">
+                    <img src="holi.jpg" alt="Festivals">
+                    <div class="portfolio-content">
+                        <h3>Holi</h3>
+                        <p>Holi, the Festival of Colors, is a vibrant celebration of spring, joy, and unity where people play with colored powders, music, and festive foods.</p>
+                        <span class="portfolio-category">Festivals</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="adventure">
+                    <img src="adventure.jpg" alt="Adventure rafting photography">
+                    <div class="portfolio-content">
+                        <h3>Adventure Rafting</h3>
+                        <p>Action-packed adventure photography from past river rafting experiences.</p>
+                        <span class="portfolio-category">Adventure Photography</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="nature">
+                    <img src="puppy1.jpg" alt="Dog photography">
+                    <div class="portfolio-content">
+                        <h3>Animal Photography</h3>
+                        <p>Animal photography capturing loyalty, playfulness, and beautiful pet moments.</p>
+                        <span class="portfolio-category">Animal Photography</span>
+                    </div>
+                </div>
+                
+                <div class="portfolio-item" data-category="commercial">
+                    <img src="commercial.jpg" alt="Commercial photography">
+                    <div class="portfolio-content">
+                        <h3>Commercial Photography</h3>
+                        <p>Brand and product photography from previous commercial projects and campaigns.</p>
+                        <span class="portfolio-category">Commercial Photography</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo" style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                        <div class="logo-icon">BM</div>
+                        <div class="logo-text">
+                            <span>Boundless Moments</span>
+                            <span>PHOTOGRAPHY</span>
+                        </div>
+                    </div>
+                    <p>Professional photography studio specializing in weddings, portraits, and events. Capturing timeless memories with artistic excellence.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="portfolio.html"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+                            <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                            <li><a href="skills.html"><i class="fas fa-chevron-right"></i> Experience</a></li>
+                            <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-map-marker-alt"></i> Suryabinayak, Bhaktapur, Nepal</p>
+                        <p><i class="fas fa-phone"></i> 9803112296</p>
+                        <p><i class="fas fa-envelope"></i> info@boundlessmoments.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Sat: 9:00 AM - 7:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="#"><i class="fas fa-camera"></i> Wedding Photography</a></li>
+                            <li><a href="#"><i class="fas fa-user"></i> Portrait Sessions</a></li>
+                            <li><a href="#"><i class="fas fa-calendar-alt"></i> Event Coverage</a></li>
+                            <li><a href="#"><i class="fas fa-briefcase"></i> Commercial Photography</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Boundless Moments Photography. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

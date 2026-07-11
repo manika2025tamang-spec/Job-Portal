@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Wedding Portfolio | Boundless Moments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --light-gold: #e6c158;
+            --black: #0a0a0a;
+            --white: #ffffff;
+            --text-light: #f5f5f5;
+            --text-muted: #b0b0b0;
+            --medium-gray: #1a1a1a;
+            --dark-gray: #111;
+            --danger: #dc3545;
+            --success: #28a745;
+            --warning: #ffc107;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Admin Header */
+        .admin-header {
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.95)), 
+                        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+
+        .admin-header h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .admin-header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Admin Navigation */
+        .admin-nav {
+            background: var(--medium-gray);
+            padding: 15px 0;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .admin-nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .admin-nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-nav-links a:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+        }
+
+        .admin-nav-links a.active {
+            background: var(--gold);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        /* Portfolio Management */
+        .portfolio-management {
+            padding: 40px 0;
+            min-height: 60vh;
+        }
+
+        .management-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .management-header h2 {
+            font-family: var(--font-heading);
+            color: var(--gold);
+            font-size: 2.2rem;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-primary:hover {
+            background: var(--light-gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .portfolio-item {
+            background: var(--medium-gray);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: var(--gold);
+        }
+
+        .portfolio-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            padding: 25px;
+        }
+
+        .portfolio-info h3 {
+            color: var(--white);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: var(--font-heading);
+        }
+
+        .portfolio-couple {
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .portfolio-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .portfolio-description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--light-gold);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .portfolio-actions {
+            display: flex;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .portfolio-actions .btn {
+            flex: 1;
+            padding: 10px;
+            justify-content: center;
+        }
+
+        .no-portfolio {
+            text-align: center;
+            padding: 80px 20px;
+            grid-column: 1 / -1;
+        }
+
+        .no-portfolio i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .no-portfolio h3 {
+            color: var(--text-light);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .no-portfolio p {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: var(--medium-gray);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Delete Confirmation Modal */
+        .delete-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .delete-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .delete-modal-content {
+            background: var(--medium-gray);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--danger);
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .delete-modal.active .delete-modal-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .delete-modal-header {
+            background: linear-gradient(135deg, var(--danger), #c82333);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .delete-modal-header i {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .delete-modal-header h3 {
+            color: var(--white);
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .delete-modal-body {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .delete-modal-body p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .delete-modal-footer {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .portfolio-to-delete {
+            background: rgba(220, 53, 69, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .portfolio-to-delete h4 {
+            color: var(--danger);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .portfolio-to-delete p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 5px 0;
+        }
+
+        /* Success Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1001;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification i {
+            font-size: 1.5rem;
+        }
+
+        .notification.error {
+            background: var(--danger);
+        }
+
+        /* Footer */
+        .admin-footer {
+            background: var(--dark-gray);
+            padding: 40px 0;
+            margin-top: 80px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .admin-footer-content {
+            text-align: center;
+        }
+
+        .admin-footer p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .back-to-site {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-to-site:hover {
+            color: var(--light-gold);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .management-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .delete-modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+
+            .delete-modal-footer {
+                flex-direction: column;
+            }
+
+            .delete-modal-footer .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <h1>Wedding Portfolio Management</h1>
+            <p>Manage and delete wedding photography portfolios. This action cannot be undone.</p>
+        </div>
+    </header>
+
+    <!-- Admin Navigation -->
+    <nav class="admin-nav">
+        <div class="container">
+            <div class="admin-nav-links">
+                <a href="admin-dashboard.html">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="admin-portfolio.html" class="active">
+                    <i class="fas fa-images"></i> Manage Portfolio
+                </a>
+                <a href="admin-messages.html">
+                    <i class="fas fa-envelope"></i> Messages
+                </a>
+                <a href="admin-settings.html">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="index.html">
+                    <i class="fas fa-home"></i> Back to Site
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="portfolio-management">
+        <div class="container">
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPortfolios">12</div>
+                    <div class="stat-label">Total Weddings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="featuredPortfolios">5</div>
+                    <div class="stat-label">Featured</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="deletedThisMonth">2</div>
+                    <div class="stat-label">Deleted This Month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalViews">1,245</div>
+                    <div class="stat-label">Total Views</div>
+                </div>
+            </div>
+
+            <!-- Management Header -->
+            <div class="management-header">
+                <h2>Wedding Portfolios</h2>
+                <div>
+                    <a href="add-portfolio.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Add New Portfolio
+                    </a>
+                    <button class="btn btn-secondary" onclick="refreshPortfolios()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid" id="portfolioGrid">
+                <!-- Portfolio items will be loaded here -->
+            </div>
+
+            <!-- No Portfolio Message (Initially hidden) -->
+            <div class="no-portfolio" id="noPortfolio" style="display: none;">
+                <i class="fas fa-images"></i>
+                <h3>No Wedding Portfolios Found</h3>
+                <p>You haven't added any wedding portfolios yet. Start by adding your first portfolio.</p>
+                <a href="add-portfolio.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add First Portfolio
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="delete-modal" id="deleteModal">
+        <div class="delete-modal-content">
+            <div class="delete-modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Confirm Deletion</h3>
+            </div>
+            <div class="delete-modal-body">
+                <p>Are you sure you want to delete this wedding portfolio? This action cannot be undone.</p>
+                
+                <div class="portfolio-to-delete" id="portfolioToDelete">
+                    <!-- Portfolio details will be inserted here -->
+                </div>
+                
+                <div class="delete-modal-footer">
+                    <button class="btn btn-secondary" onclick="closeDeleteModal()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button class="btn btn-danger" onclick="confirmDelete()">
+                        <i class="fas fa-trash"></i> Delete Permanently
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div class="notification" id="successNotification">
+        <i class="fas fa-check-circle"></i>
+        <span>Portfolio deleted successfully!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="admin-footer">
+        <div class="container">
+            <div class="admin-footer-content">
+                <p>&copy; 2025 Boundless Moments Photography. Admin Panel</p>
+                <a href="index.html" class="back-to-site">
+                    <i class="fas fa-arrow-left"></i> Back to Main Website
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample wedding portfolio data
+        let portfolios = [
+            {
+                id: 1,
+                title: "Traditional Nepali Wedding",
+                couple: "Raj & Sunita",
+                date: "2024-10-15",
+                location: "Kathmandu, Nepal",
+                description: "A beautiful traditional wedding ceremony with all Nepali rituals and customs captured in their full glory.",
+                tags: ["Traditional", "Cultural", "Full Day"],
+                image: "https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                featured: true,
+                views: 245
+            },
+            {
+                id: 2,
+                title: "Beach Destination Wedding",
+                couple: "Amit & Priya",
+                date: "2024-08-22",
+                location: "Goa, India",
+                description: "Sunset beach wedding with romantic vibes and intimate family gathering.",
+                tags: ["Destination", "Beach", "Sunset"],
+                image: "https://images.unsplash.com/photo-1519677100205-5d17c6c1cce5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                featured: true,
+                views: 189
+            },
+            {
+                id: 3,
+                title: "Modern City Wedding",
+                couple: "Samir & Anjali",
+                date: "2024-09-30",
+                location: "Bhaktapur, Nepal",
+                description: "Contemporary wedding in a luxury hotel with modern decor and celebrations.",
+                tags: ["Modern", "Luxury", "Hotel"],
+                image: "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                featured: false,
+                views: 156
+            },
+            {
+                id: 4,
+                title: "Garden Wedding Celebration",
+                couple: "Rohan & Meera",
+                date: "2024-07-18",
+                location: "Pokhara, Nepal",
+                description: "Outdoor garden wedding with floral decorations and natural lighting.",
+                tags: ["Garden", "Outdoor", "Floral"],
+                image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80",
+                featured: true,
+                views: 201
+            },
+            {
+                id: 5,
+                title: "Intimate Court Wedding",
+                couple: "Kiran & Sita",
+                date: "2024-11-05",
+                location: "Lalitpur, Nepal",
+                description: "Simple and elegant court wedding followed by family dinner.",
+                tags: ["Court", "Intimate", "Simple"],
+                image: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+                featured: false,
+                views: 98
+            },
+            {
+                id: 6,
+                title: "Traditional Newari Wedding",
+                couple: "Bikash & Sabina",
+                date: "2024-12-10",
+                location: "Bhaktapur, Nepal",
+                description: "Authentic Newari wedding with traditional rituals and cultural elements.",
+                tags: ["Newari", "Cultural", "Traditional"],
+                image: "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2062&q=80",
+                featured: true,
+                views: 312
+            }
+        ];
+
+        // Load portfolios from localStorage or use sample data
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPortfolios();
+            updateStats();
+        });
+
+        // Load and display portfolios
+        function loadPortfolios() {
+            const portfolioGrid = document.getElementById('portfolioGrid');
+            const noPortfolio = document.getElementById('noPortfolio');
+            
+            // Check if we have data in localStorage
+            const savedPortfolios = localStorage.getItem('weddingPortfolios');
+            if (savedPortfolios) {
+                portfolios = JSON.parse(savedPortfolios);
+            }
+            
+            // Clear grid
+            portfolioGrid.innerHTML = '';
+            
+            if (portfolios.length === 0) {
+                noPortfolio.style.display = 'block';
+                portfolioGrid.style.display = 'none';
+                return;
+            }
+            
+            noPortfolio.style.display = 'none';
+            portfolioGrid.style.display = 'grid';
+            
+            // Create portfolio cards
+            portfolios.forEach(portfolio => {
+                const portfolioCard = createPortfolioCard(portfolio);
+                portfolioGrid.appendChild(portfolioCard);
+            });
+        }
+
+        // Create portfolio card element
+        function createPortfolioCard(portfolio) {
+            const div = document.createElement('div');
+            div.className = 'portfolio-item';
+            div.dataset.id = portfolio.id;
+            
+            // Format date
+            const date = new Date(portfolio.date);
+            const formattedDate = date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            div.innerHTML = `
+                <div class="portfolio-img">
+                    <img src="${portfolio.image}" alt="${portfolio.title}">
+                    ${portfolio.featured ? '<div class="featured-badge">Featured</div>' : ''}
+                </div>
+                <div class="portfolio-info">
+                    <h3>${portfolio.title}</h3>
+                    <div class="portfolio-couple">
+                        <i class="fas fa-heart"></i>
+                        ${portfolio.couple}
+                    </div>
+                    <div class="portfolio-date">
+                        <i class="far fa-calendar-alt"></i>
+                        ${formattedDate}
+                    </div>
+                    <div class="portfolio-description">
+                        ${portfolio.description}
+                    </div>
+                    <div class="portfolio-tags">
+                        ${portfolio.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="portfolio-actions">
+                        <button class="btn btn-secondary" onclick="editPortfolio(${portfolio.id})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-danger" onclick="openDeleteModal(${portfolio.id})">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return div;
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalPortfolios').textContent = portfolios.length;
+            document.getElementById('featuredPortfolios').textContent = 
+                portfolios.filter(p => p.featured).length;
+            
+            // Calculate total views
+            const totalViews = portfolios.reduce((sum, portfolio) => sum + (portfolio.views || 0), 0);
+            document.getElementById('totalViews').textContent = totalViews.toLocaleString();
+        }
+
+        // Delete portfolio functions
+        let portfolioToDelete = null;
+
+        function openDeleteModal(portfolioId) {
+            portfolioToDelete = portfolios.find(p => p.id === portfolioId);
+            
+            if (!portfolioToDelete) return;
+            
+            // Format date for display
+            const date = new Date(portfolioToDelete.date);
+            const formattedDate = date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Update modal content
+            document.getElementById('portfolioToDelete').innerHTML = `
+                <h4>${portfolioToDelete.title}</h4>
+                <p><strong>Couple:</strong> ${portfolioToDelete.couple}</p>
+                <p><strong>Date:</strong> ${formattedDate}</p>
+                <p><strong>Location:</strong> ${portfolioToDelete.location}</p>
+                <p><strong>Views:</strong> ${portfolioToDelete.views || 0}</p>
+            `;
+            
+            // Show modal
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            portfolioToDelete = null;
+        }
+
+        function confirmDelete() {
+            if (!portfolioToDelete) return;
+            
+            // Remove portfolio from array
+            const index = portfolios.findIndex(p => p.id === portfolioToDelete.id);
+            if (index !== -1) {
+                portfolios.splice(index, 1);
+                
+                // Save to localStorage
+                localStorage.setItem('weddingPortfolios', JSON.stringify(portfolios));
+                
+                // Reload portfolios
+                loadPortfolios();
+                updateStats();
+                
+                // Close modal
+                closeDeleteModal();
+                
+                // Show success notification
+                showNotification('Portfolio deleted successfully!', 'success');
+            }
+        }
+
+        // Edit portfolio function
+        function editPortfolio(portfolioId) {
+            // For demo purposes, redirect to edit page
+            window.location.href = `edit-portfolio.html?id=${portfolioId}`;
+        }
+
+        // Refresh portfolios
+        function refreshPortfolios() {
+            loadPortfolios();
+            showNotification('Portfolios refreshed!', 'success');
+        }
+
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('successNotification');
+            
+            // Update notification content
+            notification.querySelector('span').textContent = message;
+            notification.className = `notification ${type}`;
+            
+            // Update icon based on type
+            const icon = notification.querySelector('i');
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+            }
+            
+            // Show notification
+            notification.classList.add('active');
+            
+            // Auto hide after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 3000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('deleteModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDeleteModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('deleteModal').classList.contains('active')) {
+                closeDeleteModal();
+            }
+        });
+    </script>
+</body>
+</html>

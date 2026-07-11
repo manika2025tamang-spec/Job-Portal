@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Forge Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="chart.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Finance Forge Dashboard</h1>
+    </header>
+
+    <nav>
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="currency.html">Currency Conversion</a>
+        <a href="investment.html">Investment Quotes</a>
+        <a href="transactions.html">Transactions</a>
+        <a href="login.html" onclick="logoutUser()">Logout</a>
+    </nav>
+
+    <main>
+        <section class="card">
+            <h2 id="welcomeMessage"></h2>
+            <p>Overview of your finances and tools.</p>
+        </section>
+
+        <section class="card">
+            <h2>Recent Transactions</h2>
+            <canvas id="transactionChart"></canvas>
+        </section>
+
+        <section class="card">
+            <h2>Investment Growth Example</h2>
+            <canvas id="investmentChart"></canvas>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Finance Forge</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

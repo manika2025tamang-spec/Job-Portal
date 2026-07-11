@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manika Tamang • Portfolio</title>
+  <meta name="description" content="Portfolio of Manika Tamang — BSc.IT student at ISMT College, aspiring web developer." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="Manika Tamang • Portfolio" />
+  <meta property="og:description" content="BSc.IT student & aspiring web developer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="profile.jpg" />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    :root{
+      --bg: #0b1220;            /* dark bg */
+      --panel: #0f172a;         /* dark panel */
+      --text: #e5e7eb;          /* light text */
+      --muted: #94a3b8;         /* muted light */
+      --brand: #0ea5e9;         /* cyan */
+      --accent: #22d3ee;        /* light cyan */
+      --ring: rgba(34,211,238,.35);
+      --shadow: 0 10px 30px rgba(2,6,23,.35);
+      --radius: 18px;
+    }
+    /* Light theme variables */
+    .light{
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --brand: #0284c7;
+      --accent: #06b6d4;
+      --ring: rgba(14,165,233,.3);
+      --shadow: 0 10px 24px rgba(2,6,23,.08);
+    }
+
+    /* Base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:var(--brand);text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,90%);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-radius:12px;border:1px solid transparent;background:var(--brand);color:white;font-weight:600;box-shadow:var(--shadow)}
+    .btn.ghost{background:transparent;border-color:color-mix(in oklab, var(--brand) 40%, transparent);color:var(--brand)}
+    .btn:focus{outline:2px solid var(--ring);outline-offset:2px}
+
+    /* Header */
+    header{position:sticky;top:0;background:color-mix(in oklab, var(--panel) 85%, transparent);backdrop-filter:blur(10px);z-index:50;border-bottom:1px solid color-mix(in oklab, var(--muted) 20%, transparent)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.7rem;font-weight:800}
+    .brand .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:var(--shadow)}
+    .links{display:flex;gap:1rem;align-items:center}
+    .links a{padding:.5rem .75rem;border-radius:10px;color:var(--text)}
+    .links a:hover{background:color-mix(in oklab, var(--brand) 10%, transparent)}
+    .theme-toggle,.menu-toggle{background:transparent;border:1px solid color-mix(in oklab, var(--muted) 30%, transparent);padding:.45rem;border-radius:10px;color:var(--text);cursor:pointer}
+    .menu-toggle{display:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;padding:3rem 0}
+    .hero-card{background:var(--panel);border:1px solid color-mix(in oklab, var(--muted) 18%, transparent);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+    .tag{display:inline-block;font-size:.8rem;color:var(--muted);border:1px dashed color-mix(in oklab, var(--muted) 35%, transparent);padding:.35rem .6rem;border-radius:999px;margin-bottom:1rem}
+    .title{font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:0 0 .8rem 0}
+    .subtitle{color:var(--muted);max-width:60ch}
+    .cta{margin-top:1.25rem;display:flex;gap:.8rem;flex-wrap:wrap}
+    .pfp{aspect-ratio:1/1;border-radius:20px;overflow:hidden;border:1px solid color-mix(in oklab, var(--muted) 18%, transparent);box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{padding:3rem 0}
+    .section-title{font-size:1.6rem;margin:0 0 1rem 0}
+    .card{background:var(--panel);border:1px solid color-mix(in oklab, var(--muted) 18%, transparent);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow)}
+
+    /* About */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    .about-text p{color:var(--muted)}
+    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+    .pill{background:color-mix(in oklab, var(--brand) 12%, transparent);border:1px solid color-mix(in oklab, var(--brand) 25%, transparent);border-radius:999px;padding:.35rem .6rem;color:var(--text);font-size:.9rem}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+    .skill{padding:.75rem 1rem;border-radius:14px;border:1px solid color-mix(in oklab, var(--muted) 18%, transparent);background:linear-gradient(0deg, color-mix(in oklab, var(--panel) 70%, transparent), transparent);text-align:center;font-weight:600}
+
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+    .project{display:flex;flex-direction:column;gap:.75rem}
+    .project .thumb{border-radius:14px;overflow:hidden;border:1px solid color-mix(in oklab, var(--muted) 18%, transparent)}
+    .project h3{margin:.2rem 0}
+    .project p{color:var(--muted)}
+
+    /* Gallery */
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+    .gallery-grid img{border-radius:12px;border:1px solid color-mix(in oklab, var(--muted) 20%, transparent)}
+
+    /* Contact */
+    form{display:grid;gap:.8rem}
+    input, textarea{background:transparent;border:1px solid color-mix(in oklab, var(--muted) 30%, transparent);padding:.8rem 1rem;border-radius:12px;color:var(--text)}
+    input:focus, textarea:focus{outline:2px solid var(--ring);border-color:transparent}
+
+    /* Footer */
+    footer{border-top:1px solid color-mix(in oklab, var(--muted) 18%, transparent);padding:1.5rem 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns:1fr;}
+      .about-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:repeat(2,1fr)}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 640px){
+      .links{display:none}
+      .menu-toggle{display:inline-flex}
+      .skills-grid{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav" aria-label="Main Navigation">
+      <a class="brand" href="#home" aria-label="Go to top">
+        <span class="logo" aria-hidden="true">M</span>
+        <span>Manika Tamang</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="about.html">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="resume.pdf" download>Resume</a>
+      </nav>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark">🌗</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero -->
+    <section class="container hero" aria-label="Introduction">
+      <div class="hero-card">
+        <span class="tag">BSc.IT Student • Web Development Enthusiast</span>
+        <h1 class="title">Hi, I’m <span style="color:var(--accent)">Manika Tamang</span>.</h1>
+        <p class="subtitle">I’m a 20‑year‑old first‑year <strong>BSc. IT</strong> student at <strong>ISMT College</strong>, exploring the world of <strong>web development</strong>. I love building clean, modern interfaces and learning how the web works—one project at a time.</p>
+        <div class="cta">
+          <a class="btn" href="#projects">See Projects</a>
+          <a class="btn ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="pfp" aria-label="Profile photo">
+        <!-- Replace profile.jpg with your own image file -->
+        <img src="My photo.jpg" alt="Portrait of Manika Tamang" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container" aria-label="About Me">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="card about-text">
+          <p>
+            Hi, I’m <strong>Manika Tamang</strong>, a 20‑year‑old student currently pursuing my
+            <strong>Bachelor’s degree in BSc. IT</strong> at <strong>ISMT College</strong>. As a first‑year student, I’m
+            building a strong foundation in information technology and developing my passion for creating digital
+            solutions. I’m especially interested in <strong>web development</strong> and enjoy learning how to design and
+            build modern, user‑friendly websites. My goal is to expand my knowledge, sharpen my technical skills, and
+            work on exciting projects that combine creativity with technology.
+          </p>
+          <div class="facts">
+            <span class="pill">📍 Nepal</span>
+            <span class="pill">🎓 BSc.IT, 1st Year</span>
+            <span class="pill">🧑‍💻 Web Dev Learner</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 .6rem 0">Quick Links</h3>
+          <p class="subtitle" style="margin:0 0 .8rem 0">Connect with me or view my work.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.6rem">
+            <a class="btn" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn ghost" href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn ghost" href="mailto:manika2077tamang@example.com">Email Me</a>
+            <a class="btn ghost" href="https://www.tiktok.com/@leeyoon913?lang=en" target="_blank" rel="noopener">Tiktok</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container" aria-label="Skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Responsive Design</div>
+        <div class="skill">Git & GitHub</div>
+        <div class="skill">Figma / UI Basics</div>
+        <div class="skill">Accessibility</div>
+        <div class="skill">Learning: React</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container" aria-label="Projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="card project">
+          <div class="thumb"><img src="SRW project.png" alt="Screenshot of Project One"></div>
+          <h3>Project One</h3>
+          <p>A simple responsive website built with HTML, CSS, and JavaScript. Focused on clean layout and components.</p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <a class="btn" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn ghost" href="#" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+        <!-- Project 2 -->
+        <article class="card project">
+          <div class="thumb"><img src="LP project.png" alt="Screenshot of Project Two"></div>
+          <h3>Project Two</h3>
+          <p>A landing page with smooth scrolling and a mobile‑first layout, designed in Figma and coded by hand.</p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <a class="btn" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn ghost" href="#" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+        <!-- Project 3 -->
+        <article class="card project">
+          <div class="thumb"><img src="project3.jpg" alt="Screenshot of Project Three"></div>
+          <h3>Project Three</h3>
+          <p>A beginner React UI experiment exploring components and state. Built as part of my learning journey.</p>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <a class="btn" href="#" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn ghost" href="#" target="_blank" rel="noopener">Source Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="container" aria-label="Gallery">
+      <h2 class="section-title">Gallery</h2>
+      <div class="gallery-grid">
+        <img src="my photo1.jpg" alt="Gallery image 1">
+        <img src="My photo.jpg" alt="Gallery image 2">
+        <img src="My photo3.jpg" alt="Gallery image 3">
+        <img src="My photo4.jpg" alt="Gallery image 4">
+        <img src="My photo5.jpg" alt="Gallery image 5">
+        <img src="My photo2.jpg" alt="Gallery image 6">
+        <img src="My photo6.jpg" alt="Gallery image 7">
+        <img src="gallery8.jpg" alt="Gallery image 8">
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container" aria-label="Contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+            <input required type="text" id="name" name="name" placeholder="Your Name" aria-label="Your name" />
+            <input required type="email" id="email" name="email" placeholder="Your Email" aria-label="Your email" />
+          </div>
+          <textarea required id="message" name="message" rows="5" placeholder="Your Message" aria-label="Your message"></textarea>
+          <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+            <button class="btn" type="submit">Send Message</button>
+            <span id="formNote" class="subtitle" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <span>© <span id="year"></span> Manika Tamang. All rights reserved.</span>
+      <div style="display:flex;gap:.8rem">
+        <a href="#home">Top ↑</a>
+        <a href="mailto:youremail@example.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (persists in localStorage)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme === 'light') document.body.classList.add('light');
+    themeToggle.addEventListener('click', ()=>{
+      document.body.classList.toggle('light');
+      const mode = document.body.classList.contains('light') ? 'light' : 'dark';
+      localStorage.setItem('theme', mode);
+    });
+
+    // Mobile menu (simple reveal)
+    const menuToggle = document.getElementById('menuToggle');
+    const links = document.querySelector('.links');
+    menuToggle?.addEventListener('click', ()=>{
+      const isOpen = links.style.display === 'flex';
+      links.style.display = isOpen ? 'none' : 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.right = '5%';
+      links.style.top = '64px';
+      links.style.padding = '0.6rem';
+      links.style.background = getComputedStyle(document.body).getPropertyValue('--panel');
+      links.style.border = '1px solid ' + getComputedStyle(document.body).getPropertyValue('--muted');
+      links.style.borderRadius = '12px';
+      links.style.boxShadow = getComputedStyle(document.body).getPropertyValue('--shadow');
+    });
+
+    // Demo form handler (no backend)
+    function handleSubmit(e){
+      e.preventDefault();
+      const formNote = document.getElementById('formNote');
+      formNote.textContent = 'Thanks! Your message has been prepared.';
+      // You can connect this to a service like Formspree or Netlify Forms.
+      e.target.reset();
+      setTimeout(()=>formNote.textContent='', 4000);
+    }
+  </script>
+</body>
+</html>

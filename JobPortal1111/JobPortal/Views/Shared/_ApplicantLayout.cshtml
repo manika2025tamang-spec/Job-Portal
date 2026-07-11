@@ -1,0 +1,329 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Applicant Portal - Elevate Workforce Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #070B12;
+            --bg-surface: #0D1421;
+            --bg-card: #111827;
+            --bg-hover: #172033;
+            --accent: #6366F1;
+            --accent-2: #A78BFA;
+            --success: #10B981;
+            --danger: #F43F5E;
+            --warning: #F59E0B;
+            --text-primary: #F1F5F9;
+            --text-secondary: rgba(241,245,249,0.5);
+            --text-muted: rgba(241,245,249,0.25);
+            --border: rgba(255,255,255,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 240px;
+            min-height: 100vh;
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .sidebar-brand {
+            padding: 22px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+            .brand-text span {
+                color: var(--accent);
+            }
+
+        .brand-badge {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent);
+            background: rgba(99,102,241,0.12);
+            border: 1px solid rgba(99,102,241,0.2);
+            border-radius: 6px;
+            padding: 2px 7px;
+            margin-left: auto;
+        }
+
+        .sidebar-menu {
+            padding: 16px 0;
+            flex: 1;
+        }
+
+        .menu-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 20px 6px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+            .menu-item:hover {
+                background: var(--bg-hover);
+                color: var(--text-primary);
+                text-decoration: none;
+            }
+
+            .menu-item.active {
+                background: rgba(99,102,241,0.1);
+                color: var(--accent);
+                border-left: 3px solid var(--accent);
+            }
+
+            .menu-item i {
+                width: 18px;
+                font-size: 14px;
+            }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .user-info .name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .user-info .role {
+            font-size: 11px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .main-content {
+            margin-left: 240px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            background: var(--bg-surface);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+        }
+
+        .topbar-left h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .topbar-left p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(244,63,94,0.08);
+            color: var(--danger);
+            border: 1px solid rgba(244,63,94,0.2);
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+            .logout-btn:hover {
+                background: var(--danger);
+                color: white;
+                text-decoration: none;
+            }
+
+        .page-content {
+            padding: 28px;
+            flex: 1;
+        }
+
+        .dashboard-footer {
+            padding: 14px 28px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .dashboard-footer span {
+                font-size: 12px;
+                color: var(--text-muted);
+            }
+
+        .footer-live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--success);
+        }
+
+            .footer-live .dot {
+                width: 6px;
+                height: 6px;
+                background: var(--success);
+                border-radius: 50%;
+            }
+    </style>
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon"><i class="fa fa-rocket"></i></div>
+            <div class="brand-text">Job<span>Entry</span></div>
+            <div class="brand-badge">Applicant</div>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-label">Main</div>
+            <a class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" asp-controller="Applicant" asp-action="Index">
+                <i class="fa fa-gauge-high"></i> Dashboard
+            </a>
+            <div class="menu-label">Jobs</div>
+            <a class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Jobs" ? "active" : "")" asp-controller="Applicant" asp-action="Jobs">
+                <i class="fa fa-briefcase"></i> Browse Jobs
+            </a>
+            <a class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "MyApplications" ? "active" : "")" asp-controller="Applicant" asp-action="MyApplications">
+                <i class="fa fa-file-lines"></i> My Applications
+            </a>
+            <div class="menu-label">Account</div>
+            <a class="menu-item" asp-area="Identity" asp-page="/Account/Manage/Index">
+                <i class="fa fa-user"></i> My Profile
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar">A</div>
+                <div class="user-info">
+                    <div class="name">@User.Identity?.Name</div>
+                    <div class="role">Applicant</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <div class="main-content">
+        <div class="topbar">
+            <div class="topbar-left">
+                <h2>Applicant Portal</h2>
+                <p>Welcome back! Find your dream job today.</p>
+            </div>
+            <div class="topbar-right">
+                <form asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline">
+                    <button type="submit" class="logout-btn">
+                        <i class="fa fa-arrow-right-from-bracket"></i> Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="page-content">
+            @RenderBody()
+        </div>
+        <div class="dashboard-footer">
+            <span>&copy; 2026 Elevate Workforce Solutions. All rights reserved.</span>
+            <div class="footer-live"><div class="dot"></div> Portal live</div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@2.2.4/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,370 @@
+﻿@model JobPortal.Models.JobDescriptionViewModel
+
+@{
+    ViewData["Title"] = "Post a Job";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .jd-create-wrap {
+        max-width: 860px;
+    }
+
+    .jd-page-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .back-circle {
+        width: 38px;
+        height: 38px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+
+        .back-circle:hover {
+            border-color: #A78BFA;
+            color: #A78BFA;
+            background: rgba(167,139,250,0.08);
+            text-decoration: none;
+        }
+
+    .jd-page-top-text .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: #A78BFA;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 4px;
+    }
+
+    .jd-page-top-text h1 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    /* STEP PANELS */
+    .step-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 16px;
+    }
+
+    .step-panel-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(167,139,250,0.04);
+    }
+
+    .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #A78BFA, #7C3AED);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: white;
+        flex-shrink: 0;
+    }
+
+    .step-panel-header .step-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .step-panel-header .step-desc {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-left: auto;
+    }
+
+    .step-panel-body {
+        padding: 22px;
+    }
+
+    .field-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .dark-input, .dark-select, .dark-textarea {
+        width: 100%;
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        padding: 11px 14px !important;
+        font-size: 13.5px !important;
+        color: var(--text-primary) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        outline: none !important;
+        transition: all 0.2s !important;
+    }
+
+        .dark-input::placeholder,
+        .dark-textarea::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        .dark-input:focus,
+        .dark-select:focus,
+        .dark-textarea:focus {
+            border-color: #A78BFA !important;
+            box-shadow: 0 0 0 3px rgba(167,139,250,0.12) !important;
+            background: rgba(167,139,250,0.03) !important;
+        }
+
+        .dark-select option {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+        }
+
+    .dark-textarea {
+        resize: vertical;
+        min-height: 110px;
+    }
+
+    .field-row {
+        margin-bottom: 0;
+    }
+
+    /* SALARY BADGE ROW */
+    .salary-hint {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        font-size: 11.5px;
+        color: var(--text-muted);
+    }
+
+        .salary-hint i {
+            color: #A78BFA;
+            font-size: 11px;
+        }
+
+    /* FORM FOOTER */
+    .jd-form-footer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 22px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+    }
+
+    .btn-post-job {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 32px;
+        background: linear-gradient(135deg, #A78BFA, #7C3AED);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+        box-shadow: 0 4px 14px rgba(167,139,250,0.35);
+    }
+
+        .btn-post-job:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(167,139,250,0.45);
+        }
+
+    .btn-cancel-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+        .btn-cancel-dark:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: none;
+        }
+
+    .footer-note {
+        margin-left: auto;
+        font-size: 11.5px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .footer-note i {
+            color: #A78BFA;
+        }
+</style>
+
+<div class="jd-create-wrap">
+    <div class="jd-page-top">
+        <a asp-action="Index" class="back-circle"><i class="fa fa-arrow-left"></i></a>
+        <div class="jd-page-top-text">
+            <div class="eyebrow">Job Description</div>
+            <h1>Post a New Job</h1>
+        </div>
+    </div>
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- STEP 1: Basic Info -->
+        <div class="step-panel">
+            <div class="step-panel-header">
+                <div class="step-num">1</div>
+                <div class="step-title">Basic Information</div>
+                <div class="step-desc">Vendor, category & position</div>
+            </div>
+            <div class="step-panel-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="field-label">Vendor / Organization</label>
+                        @Html.DropDownListFor(model => model.VendorOrgId, Model.VendorList, "-- Select Vendor --", new { @class = "dark-select" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">Category</label>
+                        @Html.DropDownListFor(model => model.CategoryId, Model.CategoryList, "-- Select Category --", new { @class = "dark-select" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">Position Title</label>
+                        <input asp-for="Position" class="dark-input" placeholder="e.g. Software Engineer" />
+                        <span asp-validation-for="Position" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">Sub Category</label>
+                        <input asp-for="SubCategory" class="dark-input" placeholder="e.g. Frontend Development" />
+                        <span asp-validation-for="SubCategory" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: Requirements -->
+        <div class="step-panel">
+            <div class="step-panel-header">
+                <div class="step-num">2</div>
+                <div class="step-title">Requirements</div>
+                <div class="step-desc">Education, level & experience</div>
+            </div>
+            <div class="step-panel-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="field-label">Education</label>
+                        <input asp-for="Education" class="dark-input" placeholder="e.g. Bachelor's Degree" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="field-label">Level</label>
+                        <input asp-for="Level" class="dark-input" placeholder="e.g. Mid-level" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="field-label">Experience (years)</label>
+                        <input asp-for="Experience" class="dark-input" placeholder="e.g. 2" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">No. of Vacancies</label>
+                        <input asp-for="NoOfVacancy" class="dark-input" placeholder="e.g. 3" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">Salary</label>
+                        <input asp-for="Salary" class="dark-input" placeholder="e.g. Rs. 50,000" />
+                        <div class="salary-hint"><i class="fa fa-circle-info"></i> Monthly gross salary</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3: Schedule -->
+        <div class="step-panel">
+            <div class="step-panel-header">
+                <div class="step-num">3</div>
+                <div class="step-title">Schedule</div>
+                <div class="step-desc">Application open & close dates</div>
+            </div>
+            <div class="step-panel-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="field-label">Start Date</label>
+                        <input asp-for="StartDate" type="date" class="dark-input" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">End Date</label>
+                        <input asp-for="EndDate" type="date" class="dark-input" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4: Description -->
+        <div class="step-panel">
+            <div class="step-panel-header">
+                <div class="step-num">4</div>
+                <div class="step-title">Job Description</div>
+                <div class="step-desc">Roles, responsibilities & details</div>
+            </div>
+            <div class="step-panel-body">
+                <label class="field-label">Description</label>
+                <textarea asp-for="Description" class="dark-textarea" placeholder="Describe the job role, key responsibilities, and what you're looking for in a candidate..."></textarea>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="jd-form-footer">
+            <button type="submit" class="btn-post-job">
+                <i class="fa fa-paper-plane"></i> Post Job
+            </button>
+            <a asp-action="Index" class="btn-cancel-dark">
+                <i class="fa fa-xmark"></i> Cancel
+            </a>
+            <div class="footer-note">
+                <i class="fa fa-lock"></i> Job will be visible to applicants immediately
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

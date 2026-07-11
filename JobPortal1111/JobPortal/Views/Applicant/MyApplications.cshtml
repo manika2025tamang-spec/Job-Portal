@@ -1,0 +1,326 @@
+﻿@model JobPortal.Models.JobApplicationViewModel
+@{
+    ViewData["Title"] = "My Applications";
+    Layout = "~/Views/Shared/_ApplicantLayout.cshtml";
+}
+<style>
+    .myapp-page-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 28px;
+    }
+
+        .myapp-page-top .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            color: #6366F1;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .myapp-page-top h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            margin: 0 0 4px;
+        }
+
+        .myapp-page-top p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+    .btn-browse-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: linear-gradient(135deg, #6366F1, #A78BFA);
+        color: white;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s;
+        box-shadow: 0 4px 14px rgba(99,102,241,0.3);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-browse-more:hover {
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+
+    .myapp-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .myapp-panel-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .myapp-panel-header .ph-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(99,102,241,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366F1;
+            font-size: 12px;
+        }
+
+        .myapp-panel-header span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+    .myapp-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .myapp-table thead tr {
+            background: rgba(99,102,241,0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .myapp-table thead th {
+            padding: 11px 18px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #6366F1;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .myapp-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+            .myapp-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .myapp-table tbody tr:hover {
+                background: var(--bg-hover);
+            }
+
+        .myapp-table tbody td {
+            padding: 14px 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+
+    .pos-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .pos-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: rgba(99,102,241,0.08);
+        border: 1px solid rgba(99,102,241,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6366F1;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    .pos-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text-primary);
+    }
+
+    .status-pill {
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .pill-pending {
+        background: rgba(245,158,11,0.1);
+        color: #F59E0B;
+        border: 1px solid rgba(245,158,11,0.2);
+    }
+
+    .pill-accepted {
+        background: rgba(16,185,129,0.1);
+        color: #10B981;
+        border: 1px solid rgba(16,185,129,0.2);
+    }
+
+    .pill-rejected {
+        background: rgba(244,63,94,0.08);
+        color: #F43F5E;
+        border: 1px solid rgba(244,63,94,0.18);
+    }
+
+    .btn-withdraw {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.15);
+        border-radius: 8px;
+        color: var(--danger);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-withdraw:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            text-decoration: none;
+        }
+
+    .empty-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 70px 20px;
+        gap: 12px;
+        text-align: center;
+    }
+
+        .empty-box .e-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(99,102,241,0.08);
+            border: 1px solid rgba(99,102,241,0.15);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #6366F1;
+        }
+
+        .empty-box h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .empty-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+</style>
+
+<div class="myapp-page-top">
+    <div>
+        <div class="eyebrow">My Account</div>
+        <h1>My Applications</h1>
+        <p>Track the status of all your job applications</p>
+    </div>
+    <a asp-controller="Applicant" asp-action="Jobs" class="btn-browse-more">
+        <i class="fa fa-search"></i> Browse More Jobs
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div style="padding:12px 16px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:10px;color:#10B981;font-size:13px;margin-bottom:16px;">
+        <i class="fa fa-circle-check me-2"></i>@TempData["Success"]
+    </div>
+}
+
+<div class="myapp-panel">
+    <div class="myapp-panel-header">
+        <div class="ph-icon"><i class="fa fa-file-lines"></i></div>
+        <span>Application History</span>
+    </div>
+    @if (Model.JobApplicationList != null && Model.JobApplicationList.Any())
+    {
+        <table class="myapp-table">
+            <thead>
+                <tr><th>#</th><th>Position</th><th>Applied Date</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                @{
+                    int i = 1;
+                }
+                @foreach (var item in Model.JobApplicationList)
+                {
+                    <tr>
+                        <td style="color:var(--text-muted);font-size:12px;">@i</td>
+                        <td>
+                            <div class="pos-cell">
+                                <div class="pos-icon"><i class="fa fa-briefcase"></i></div>
+                                <span class="pos-name">@item.JobDescription?.Position</span>
+                            </div>
+                        </td>
+                        <td>@item.AppliedDate.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            @if (item.Status == "Accepted")
+                            {
+                                <span class="status-pill pill-accepted">Accepted</span>
+                            }
+                            else if (item.Status == "Rejected")
+                            {
+
+                                <span class="status-pill pill-rejected">Rejected</span>
+                            }
+                            else
+                            {
+
+                                <span class="status-pill pill-pending">Pending</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-controller="Applicant" asp-action="Withdraw" asp-route-id="@item.JobApplicationId"
+                               onclick="return confirm('Withdraw this application?')" class="btn-withdraw">
+                                <i class="fa fa-xmark"></i> Withdraw
+                            </a>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-box">
+            <div class="e-icon"><i class="fa fa-file-lines"></i></div>
+            <h3>No applications yet</h3>
+            <p>Browse jobs and start applying!</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

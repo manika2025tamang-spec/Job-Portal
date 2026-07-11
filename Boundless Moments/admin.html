@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Boundless Moments</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --admin-bg: #f8f9fa;
+            --admin-sidebar: #2c3e50;
+            --admin-primary: #3498db;
+            --admin-success: #2ecc71;
+            --admin-warning: #f39c12;
+            --admin-danger: #e74c3c;
+            --admin-dark: #34495e;
+            --admin-light: #ecf0f1;
+            --admin-text: #333;
+            --admin-border: #ddd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: var(--admin-bg);
+            color: var(--admin-text);
+            min-height: 100vh;
+        }
+        
+        /* Login Page */
+        .login-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--admin-dark), #1a1a2e);
+        }
+        
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h1 {
+            color: var(--admin-dark);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .login-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--admin-border);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--admin-primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--admin-sidebar);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .sidebar-header h2 {
+            color: #D4AF37;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            color: #bdc3c7;
+            font-size: 0.8rem;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--admin-primary);
+        }
+        
+        .nav-link.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border-left-color: #D4AF37;
+        }
+        
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-footer {
+            padding: 20px;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+            background: var(--admin-bg);
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--admin-border);
+        }
+        
+        .top-bar h1 {
+            color: var(--admin-dark);
+            font-size: 1.8rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--admin-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--admin-primary);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card.gold {
+            border-left-color: #D4AF37;
+        }
+        
+        .stat-card.green {
+            border-left-color: var(--admin-success);
+        }
+        
+        .stat-card.orange {
+            border-left-color: var(--admin-warning);
+        }
+        
+        .stat-card.red {
+            border-left-color: var(--admin-danger);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--admin-dark);
+        }
+        
+        .stat-card.gold .stat-icon { color: #D4AF37; }
+        .stat-card.green .stat-icon { color: var(--admin-success); }
+        .stat-card.orange .stat-icon { color: var(--admin-warning); }
+        .stat-card.red .stat-icon { color: var(--admin-danger); }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Tables */
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--admin-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .card-header h3 {
+            color: var(--admin-dark);
+            font-size: 1.3rem;
+        }
+        
+        .card-body {
+            padding: 20px;
+            overflow-x: auto;
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .table th {
+            background: var(--admin-light);
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--admin-dark);
+            border-bottom: 2px solid var(--admin-border);
+        }
+        
+        .table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--admin-border);
+            vertical-align: middle;
+        }
+        
+        .table tr:hover {
+            background: var(--admin-light);
+        }
+        
+        .table .actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-success {
+            background: var(--admin-success);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: var(--admin-warning);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--admin-danger);
+            color: white;
+        }
+        
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-success:hover { background: #27ae60; }
+        .btn-warning:hover { background: #d68910; }
+        .btn-danger:hover { background: #c0392b; }
+        .btn-info:hover { background: #138496; }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-new {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-read {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--admin-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            color: var(--admin-dark);
+            font-size: 1.4rem;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid var(--admin-border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 180px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .portfolio-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .portfolio-content {
+            padding: 15px;
+        }
+        
+        .portfolio-content h4 {
+            margin: 0 0 10px 0;
+            color: var(--admin-dark);
+            font-size: 1.1rem;
+        }
+        
+        .portfolio-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .portfolio-category {
+            display: inline-block;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--admin-primary);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 0;
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                width: 250px;
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                color: var(--admin-dark);
+                cursor: pointer;
+            }
+        }
+        
+        .mt-2 {
+            margin-top: 8px;
+        }
+        
+        .section {
+            display: block;
+        }
+        
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        /* Booking form */
+        .booking-form {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 6px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background: var(--admin-primary);
+            color: white;
+            border-color: var(--admin-primary);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 20px;
+        }
+        
+        .page-btn {
+            padding: 5px 10px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .page-btn.active {
+            background: var(--admin-primary);
+            color: white;
+            border-color: var(--admin-primary);
+        }
+
+        
+
+    
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <h1><i class="fas fa-camera"></i> Boundless Moments</h1>
+                <p>Admin Panel Login</p>
+            </div>
+            
+            <div id="loginAlert" class="alert alert-danger" style="display: none;">
+                Invalid credentials. Please try again.
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" value="admin" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" value="admin123" required>
+                  
+                </div>
+
+                
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel hidden">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Boundless Moments</h2>
+                <p>Admin Dashboard</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="nav-item">
+                    <a href="#dashboard" class="nav-link active" onclick="showSection('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#messages" class="nav-link" onclick="showSection('messages')">
+                        <i class="fas fa-envelope"></i>
+                        <span>Messages</span>
+                        <span class="badge" id="messageBadge" style="margin-left: auto; background: var(--admin-danger); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">0</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#portfolio" class="nav-link" onclick="showSection('portfolio')">
+                        <i class="fas fa-images"></i>
+                        <span>Portfolio</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#gallery" class="nav-link" onclick="showSection('gallery')">
+                        <i class="fas fa-photo-video"></i>
+                        <span>Gallery</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#bookings" class="nav-link" onclick="showSection('bookings')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Bookings</span>
+                    </a>
+                </div>
+                
+                <div class="nav-item">
+                    <a href="#settings" class="nav-link" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-danger btn-block" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <h1 id="pageTitle">Dashboard</h1>
+                
+                <div class="user-info">
+                    <div class="user-avatar">BM</div>
+                    <div>
+                        <div style="font-weight: 600;">Admin</div>
+                        <div style="font-size: 0.8rem; color: #666;">Boundless Moments</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section">
+                <div id="successAlert" class="alert-success" style="display: none;">
+                    Operation completed successfully!
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card gold">
+                        <div class="stat-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-number" id="totalMessages">0</div>
+                        <div class="stat-label">Total Messages</div>
+                    </div>
+                    
+                    <div class="stat-card green">
+                        <div class="stat-icon">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <div class="stat-number" id="totalPortfolio">0</div>
+                        <div class="stat-label">Portfolio Items</div>
+                    </div>
+                    
+                    <div class="stat-card orange">
+                        <div class="stat-icon">
+                            <i class="fas fa-photo-video"></i>
+                        </div>
+                        <div class="stat-number" id="totalGallery">0</div>
+                        <div class="stat-label">Gallery Photos</div>
+                    </div>
+                    
+                    <div class="stat-card red">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-number" id="totalBookings">0</div>
+                        <div class="stat-label">Bookings</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Messages</h3>
+                        <button class="btn btn-primary btn-sm" onclick="showSection('messages')">
+                            View All
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentMessages">
+                            <p style="text-align: center; color: #666; padding: 20px;">Loading messages...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Bookings</h3>
+                        <button class="btn btn-primary btn-sm" onclick="showSection('bookings')">
+                            View All
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="recentBookings">
+                            <p style="text-align: center; color: #666; padding: 20px;">Loading bookings...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="card-body">
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="showSection('messages')">
+                                <i class="fas fa-eye"></i> View Messages
+                            </button>
+                            <button class="btn btn-success" onclick="openAddPortfolioModal()">
+                                <i class="fas fa-plus"></i> Add Portfolio Item
+                            </button>
+                            <button class="btn btn-warning" onclick="openAddGalleryModal()">
+                                <i class="fas fa-upload"></i> Upload Photo
+                            </button>
+                            <button class="btn btn-info" onclick="addSampleBooking()">
+                                <i class="fas fa-calendar-plus"></i> Add Booking
+                            </button>
+                            <button class="btn btn-danger" onclick="showWebsite()">
+                                <i class="fas fa-external-link-alt"></i> View Website
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Messages Section -->
+            <div id="messages" class="section hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Contact Form Messages (<span id="messageCount">0</span> Messages)</h3>
+                        <div>
+                           
+                            <button class="btn btn-danger btn-sm" onclick="clearAllMessages()">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterMessages('all')">All</button>
+                            <button class="filter-btn" onclick="filterMessages('unread')">Unread</button>
+                            <button class="filter-btn" onclick="filterMessages('read')">Read</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesTable">
+                                <!-- Messages will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Portfolio Section -->
+            <div id="portfolio" class="section hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Portfolio Management (<span id="portfolioCount">0</span> Items)</h3>
+                        <div>
+                            <button class="btn btn-success btn-sm" onclick="openAddPortfolioModal()">
+                                <i class="fas fa-plus"></i> Add New
+                            </button>
+                            <button class="btn btn-info btn-sm" onclick="loadWebsitePortfolio()">
+                                <i class="fas fa-sync-alt"></i> Load from Website
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="portfolio-grid" id="portfolioGrid">
+                            <!-- Portfolio items will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gallery Section -->
+            <div id="gallery" class="section hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Gallery Management (<span id="galleryCount">0</span> Photos)</h3>
+                        <div>
+                            <button class="btn btn-success btn-sm" onclick="openAddGalleryModal()">
+                                <i class="fas fa-plus"></i> Add Photo
+                            </button>
+                            
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="gallery-grid" id="galleryGrid">
+                            <!-- Gallery photos will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bookings Section -->
+            <div id="bookings" class="section hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Booking Management (<span id="bookingCount">0</span> Bookings)</h3>
+                        <div>
+                            <button class="btn btn-success btn-sm" onclick="openAddBookingModal()">
+                                <i class="fas fa-plus"></i> Add Booking
+                            </button>
+                           
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterBookings('all')">All</button>
+                            <button class="filter-btn" onclick="filterBookings('confirmed')">Confirmed</button>
+                            <button class="filter-btn" onclick="filterBookings('pending')">Pending</button>
+                            <button class="filter-btn" onclick="filterBookings('cancelled')">Cancelled</button>
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Service</th>
+                                    <th>Date</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTable">
+                                <!-- Bookings will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Settings Section -->
+            <div id="settings" class="section hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Website Settings</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="settingsForm">
+                            <div class="form-group">
+                                <label>Site Title</label>
+                                <input type="text" class="form-control" value="Boundless Moments" id="siteTitle">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Contact Email</label>
+                                <input type="email" class="form-control" value="info@boundlessmoments.com" id="contactEmail">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" class="form-control" value="9803112296" id="phoneNumber">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Address</label>
+                                <textarea class="form-control" id="address" rows="3">Suryabinayak, Bhaktapur, Nepal</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Social Media Links</label>
+                                <input type="text" class="form-control" placeholder="Facebook URL" id="facebookUrl">
+                                <input type="text" class="form-control mt-2" placeholder="Instagram URL" id="instagramUrl">
+                                <input type="text" class="form-control mt-2" placeholder="YouTube URL" id="youtubeUrl">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Settings
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 20px;">
+                    <div class="card-header">
+                        <h3>Database Tools</h3>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-warning" onclick="addAllSampleData()">
+                            <i class="fas fa-database"></i> Add All Sample Data
+                        </button>
+                        <button class="btn btn-info" onclick="console.log('Portfolio:', boundlessDB.portfolio); console.log('Gallery:', boundlessDB.gallery);">
+                            <i class="fas fa-code"></i> Show Data in Console
+                        </button>
+                        <button class="btn btn-secondary" onclick="location.reload()">
+                            <i class="fas fa-redo"></i> Reload Page
+                        </button>
+                        <button class="btn btn-danger" onclick="clearLocalStorage()">
+                            <i class="fas fa-trash-alt"></i> Reset All Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modals -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Message Details</h3>
+                <button class="modal-close" onclick="closeMessageModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="messageDetails">
+                <!-- Message details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeMessageModal()">Close</button>
+                <button class="btn btn-danger" onclick="deleteCurrentMessage()">Delete</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="addPortfolioModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Portfolio Item</h3>
+                <button class="modal-close" onclick="closeAddPortfolioModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="portfolioForm">
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <input type="text" class="form-control" id="portfolioTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select class="form-control" id="portfolioCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="event">Event</option>
+                            <option value="nature">Nature</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="animals">Animals</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Image URL *</label>
+                        <input type="text" class="form-control" id="portfolioImage" placeholder="e.g., wedding1.jpg" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea class="form-control" id="portfolioDescription" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddPortfolioModal()">Cancel</button>
+                <button class="btn btn-success" onclick="savePortfolioItem()">Save Item</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="editPortfolioModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Portfolio Item</h3>
+                <button class="modal-close" onclick="closeEditPortfolioModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editPortfolioForm">
+                    <input type="hidden" id="editPortfolioId">
+                    <div class="form-group">
+                        <label>Title *</label>
+                        <input type="text" class="form-control" id="editPortfolioTitle" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select class="form-control" id="editPortfolioCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="event">Event</option>
+                            <option value="nature">Nature</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="animals">Animals</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Image URL *</label>
+                        <input type="text" class="form-control" id="editPortfolioImage" placeholder="e.g., wedding1.jpg" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea class="form-control" id="editPortfolioDescription" rows="4" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditPortfolioModal()">Cancel</button>
+                <button class="btn btn-success" onclick="updatePortfolioItem()">Update Item</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="addGalleryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Gallery Photo</h3>
+                <button class="modal-close" onclick="closeAddGalleryModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="galleryForm">
+                    <div class="form-group">
+                        <label>Image URL *</label>
+                        <input type="text" class="form-control" id="galleryImage" placeholder="e.g., photo.jpg" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select class="form-control" id="galleryCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="event">Event</option>
+                            <option value="nature">Nature</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="animals">Animals</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea class="form-control" id="galleryDescription" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddGalleryModal()">Cancel</button>
+                <button class="btn btn-success" onclick="saveGalleryPhoto()">Add Photo</button>
+            </div>
+        </div>
+    </div>
+    
+  
+
+    <script>
+    // Initialize database
+    let boundlessDB = {
+        messages: [],
+        portfolio: [],
+        gallery: [],
+        bookings: [],
+        settings: {
+            siteTitle: "Boundless Moments",
+            contactEmail: "info@boundlessmoments.com",
+            phoneNumber: "9803112296",
+            address: "Suryabinayak, Bhaktapur, Nepal",
+            facebookUrl: "",
+            instagramUrl: "",
+            youtubeUrl: ""
+        }
+    };
+    
+    let currentMessageId = null;
+    let currentMessageFilter = 'all';
+    let currentBookingFilter = 'all';
+    
+    // Load data from localStorage
+    function loadDatabase() {
+        const storedDB = localStorage.getItem('boundlessDB');
+        
+        if (storedDB) {
+            boundlessDB = JSON.parse(storedDB);
+        } else {
+            // Initialize with sample data
+            addAllSampleData();
+        }
+    }
+    
+    // Save data to localStorage
+    function saveDatabase() {
+        localStorage.setItem('boundlessDB', JSON.stringify(boundlessDB));
+    }
+    
+    // Add ALL sample data including all gallery images
+    function addAllSampleData() {
+        // Clear existing data
+        boundlessDB.messages = [];
+        boundlessDB.portfolio = [];
+        boundlessDB.gallery = [];
+        boundlessDB.bookings = [];
+        
+        // Add 11 sample messages
+        const sampleMessages = [
+            {
+                id: Date.now(),
+                name: "Sarita Tamang",
+                email: "sarita12tamang@gmail.com",
+                subject: "Wedding Photography Inquiry",
+                message: "Hi, I'm getting married next June in Bhaktapur and would love to hire you for wedding photography. Can you share your packages and availability?",
+                date: new Date().toISOString(),
+                read: false
+            },
+            {
+                id: Date.now() + 1,
+                name: "Roshan Tamang",
+                email: "roshan56tamang@gmail.com",
+                subject: "Corporate Event Photography",
+                message: "We have a corporate event at Hotel Yak & Yeti next month. Need professional photography coverage for 300 guests.",
+                date: new Date(Date.now() - 86400000).toISOString(),
+                read: false
+            },
+            {
+                id: Date.now() + 2,
+                name: "Neha Dahal",
+                email: "nehadahal23@gmail.com",
+                subject: "Portrait Session Required",
+                message: "Looking for a professional portrait session for my LinkedIn profile. Prefer outdoor locations around Kathmandu.",
+                date: new Date(Date.now() - 172800000).toISOString(),
+                read: true
+            },
+            {
+                id: Date.now() + 3,
+                name: "Pratik Rai",
+                email: "pratikrai78@gmail.com",
+                subject: "Family Photoshoot",
+                message: "We want family photos with traditional Nepali attire. We are 8 members including grandparents.",
+                date: new Date(Date.now() - 259200000).toISOString(),
+                read: false
+            },
+            {
+                id: Date.now() + 4,
+                name: "Saurav Shrestha",
+                email: "saurav.shrestha@gmail.com",
+                subject: "Product Photography",
+                message: "Need product photography for my handicraft business. I have around 50 items to be photographed.",
+                date: new Date(Date.now() - 345600000).toISOString(),
+                read: true
+            },
+            {
+                id: Date.now() + 5,
+                name: "Sanjil Ban",
+                email: "sanjil.ban@gmail.com",
+                subject: "Event Coverage - Teej Festival",
+                message: "Looking for photographer to cover Teej festival events at Pashupatinath temple.",
+                date: new Date(Date.now() - 432000000).toISOString(),
+                read: false
+            },
+            {
+                id: Date.now() + 6,
+                name: "Ramita Magar",
+                email: "ramita.magar@gmail.com",
+                subject: "Baby Photoshoot",
+                message: "Want to do baby photoshoot for my 1 year old daughter. Prefer studio setting with props.",
+                date: new Date(Date.now() - 518400000).toISOString(),
+                read: true
+            },
+            {
+                id: Date.now() + 7,
+                name: "Anil Gurung",
+                email: "anil.gurung@gmail.com",
+                subject: "Graduation Ceremony",
+                message: "Need photographer for graduation ceremony at Kathmandu University next month.",
+                date: new Date(Date.now() - 604800000).toISOString(),
+                read: false
+            },
+            {
+                id: Date.now() + 8,
+                name: "Sabina KC",
+                email: "sabina.kc@gmail.com",
+                subject: "Fashion Portfolio Shoot",
+                message: "Looking for fashion photographer for my modeling portfolio. Need both indoor and outdoor shots.",
+                date: new Date(Date.now() - 691200000).toISOString(),
+                read: false
+            },
+            {
+                id: Date.now() + 9,
+                name: "Bikash Thapa",
+                email: "bikash.thapa@gmail.com",
+                subject: "Business Headshots",
+                message: "Need professional headshots for our company website. We have 15 employees.",
+                date: new Date(Date.now() - 777600000).toISOString(),
+                read: true
+            },
+            {
+                id: Date.now() + 10,
+                name: "Manisha Rai",
+                email: "manisha.rai@gmail.com",
+                subject: "Anniversary Photoshoot",
+                message: "Celebrating our 10th wedding anniversary next month. Want couple photoshoot.",
+                date: new Date(Date.now() - 864000000).toISOString(),
+                read: false
+            }
+        ];
+        
+        boundlessDB.messages = sampleMessages;
+        
+        // Add 11 sample bookings
+        const sampleBookings = [
+            {
+                id: Date.now() + 100,
+                client: "Dashrat Magar",
+                service: "Wedding Photography",
+                date: "2025-06-15",
+                phone: "9801234567",
+                status: "confirmed",
+                location: "Bhaktapur"
+            },
+            {
+                id: Date.now() + 101,
+                client: "Anusha Karki",
+                service: "Corporate Event",
+                date: "2025-04-20",
+                phone: "9812345678",
+                status: "pending",
+                location: "Hotel Yak & Yeti"
+            },
+            {
+                id: Date.now() + 102,
+                client: "Bikash Thapa",
+                service: "Family Photoshoot",
+                date: "2025-05-10",
+                phone: "9823456789",
+                status: "confirmed",
+                location: "Swayambhunath"
+            },
+            {
+                id: Date.now() + 103,
+                client: "Sunita Gurung",
+                service: "Product Photography",
+                date: "2025-03-25",
+                phone: "9834567890",
+                status: "pending",
+                location: "Studio"
+            },
+            {
+                id: Date.now() + 104,
+                client: "Rajesh Shrestha",
+                service: "Birthday Party",
+                date: "2025-04-05",
+                phone: "9845678901",
+                status: "confirmed",
+                location: "Lazimpat"
+            },
+            {
+                id: Date.now() + 105,
+                client: "Sarina Tamang",
+                service: "Engagement Ceremony",
+                date: "2025-05-18",
+                phone: "9856789012",
+                status: "pending",
+                location: "Dhulikhel"
+            },
+            {
+                id: Date.now() + 106,
+                client: "Nabin Joshi",
+                service: "Commercial Shoot",
+                date: "2025-04-30",
+                phone: "9867890123",
+                status: "confirmed",
+                location: "Thamel"
+            },
+            {
+                id: Date.now() + 107,
+                client: "Rina Shakya",
+                service: "Baby Photoshoot",
+                date: "2025-05-25",
+                phone: "9878901234",
+                status: "pending",
+                location: "Studio"
+            },
+            {
+                id: Date.now() + 108,
+                client: "Prakash Bhandari",
+                service: "Graduation Ceremony",
+                date: "2025-04-12",
+                phone: "9889012345",
+                status: "confirmed",
+                location: "Kathmandu University"
+            },
+            {
+                id: Date.now() + 109,
+                client: "Maya Limbu",
+                service: "Fashion Shoot",
+                date: "2025-05-30",
+                phone: "9890123456",
+                status: "pending",
+                location: "Garden of Dreams"
+            },
+            {
+                id: Date.now() + 110,
+                client: "Ramesh Pandey",
+                service: "Real Estate Photography",
+                date: "2025-04-08",
+                phone: "9801122334",
+                status: "confirmed",
+                location: "Boudha"
+            }
+        ];
+        
+        boundlessDB.bookings = sampleBookings;
+        
+        // Load ALL gallery images from your gallery.html
+        loadWebsiteGallery();
+        loadWebsitePortfolio();
+        
+        saveDatabase();
+        showSuccessAlert("All sample data loaded successfully!");
+        refreshAllSections();
+    }
+    
+    // Load all gallery images from website
+    function loadWebsiteGallery() {
+        // ALL gallery images from your gallery.html
+        const allGalleryImages = [
+            // Wedding Photos
+            { id: Date.now() + 2000, url: "Wedding.jpeg", category: "wedding", description: "Beautiful wedding ceremony" },
+            { id: Date.now() + 2001, url: "wedding1.jpeg", category: "wedding", description: "Wedding couple portrait" },
+            { id: Date.now() + 2002, url: "wedding2.jpg", category: "wedding", description: "Traditional wedding" },
+            { id: Date.now() + 2003, url: "wedding3.jpg", category: "wedding", description: "Wedding decorations" },
+            { id: Date.now() + 2004, url: "wedding4.jpg", category: "wedding", description: "Wedding celebration" },
+            { id: Date.now() + 2005, url: "nepali wedding.jpg", category: "wedding", description: "Nepali wedding celebration" },
+            { id: Date.now() + 2006, url: "nepali wedding1.jpg", category: "wedding", description: "Nepali wedding moments" },
+            { id: Date.now() + 2007, url: "nepali wedding2.webp", category: "wedding", description: "Nepali wedding traditions" },
+            { id: Date.now() + 2008, url: "nepali wedding3.webp", category: "wedding", description: "Cultural wedding" },
+            { id: Date.now() + 2009, url: "nepali wedding4.jpg", category: "wedding", description: "Wedding ceremony" },
+            { id: Date.now() + 2010, url: "nepaliwedding5.jpg", category: "wedding", description: "Traditional Nepali wedding" },
+            { id: Date.now() + 2011, url: "nepaliweeding6.jpg", category: "wedding", description: "Wedding rituals" },
+            { id: Date.now() + 2012, url: "tamang weeding.jpg", category: "wedding", description: "Tamang wedding" },
+            { id: Date.now() + 2013, url: "tamangwedding.jpg", category: "wedding", description: "Tamang wedding ceremony" },
+            { id: Date.now() + 2014, url: "Decor.jpg", category: "wedding", description: "Wedding decorations" },
+            { id: Date.now() + 2015, url: "Decor1.avif", category: "wedding", description: "Wedding decor" },
+            { id: Date.now() + 2016, url: "decor2.jpeg", category: "wedding", description: "Beautiful decorations" },
+            
+            // Event Photos
+            { id: Date.now() + 2017, url: "spcial day.jpg", category: "event", description: "Special day celebration" },
+            { id: Date.now() + 2018, url: "Specialday1.jpg", category: "event", description: "Special Day Event" },
+            { id: Date.now() + 2019, url: "specialday2.jpg", category: "event", description: "Celebration Event" },
+            { id: Date.now() + 2020, url: "special day3.jpg", category: "event", description: "Special Occasion" },
+            { id: Date.now() + 2021, url: "me.jpg", category: "event", description: "Personal event" },
+            { id: Date.now() + 2022, url: "event.jpg", category: "event", description: "Corporate event" },
+            { id: Date.now() + 2023, url: "event1.jpg", category: "event", description: "Social event" },
+            { id: Date.now() + 2024, url: "event2.jpg", category: "event", description: "Professional event" },
+            { id: Date.now() + 2025, url: "event3.jpg", category: "event", description: "Celebration event" },
+            { id: Date.now() + 2026, url: "holi.jpg", category: "event", description: "Holi celebration" },
+            { id: Date.now() + 2027, url: "holi1.jpg", category: "event", description: "Color festival" },
+            
+            // Portrait Photos
+            { id: Date.now() + 2028, url: "Manika.jpg", category: "portrait", description: "Professional portrait" },
+            { id: Date.now() + 2029, url: "manika2.jpg", category: "portrait", description: "Creative portrait" },
+            { id: Date.now() + 2030, url: "My photo4.jpg", category: "portrait", description: "Personal portrait" },
+            { id: Date.now() + 2031, url: "Kopila.jpg", category: "portrait", description: "Portrait photography" },
+            { id: Date.now() + 2032, url: "manika1.jpg", category: "portrait", description: "Professional portrait" },
+            
+            // Nature Photos
+            { id: Date.now() + 2033, url: "himal1.jpg", category: "nature", description: "Himalayan mountains" },
+            { id: Date.now() + 2034, url: "himal2.jpg", category: "nature", description: "Mountain landscape" },
+            { id: Date.now() + 2035, url: "himalaya.jpg", category: "nature", description: "Himalayan range" },
+            { id: Date.now() + 2036, url: "himal.jpg", category: "nature", description: "Himalayan view" },
+            { id: Date.now() + 2037, url: "nature.webp", category: "nature", description: "Natural landscape" },
+            { id: Date.now() + 2038, url: "flowers.jpg", category: "nature", description: "Flower photography" },
+            { id: Date.now() + 2039, url: "flowers-scaled.jpg", category: "nature", description: "Flowers close-up" },
+            { id: Date.now() + 2040, url: "pond.jpg", category: "nature", description: "Pond reflection" },
+            { id: Date.now() + 2041, url: "sun.jpg", category: "nature", description: "Sunset photography" },
+            { id: Date.now() + 2042, url: "sunset.jpg", category: "nature", description: "Sun photography" },
+            { id: Date.now() + 2043, url: "sky.jpg", category: "nature", description: "Sky photography" },
+            { id: Date.now() + 2044, url: "sunset2.webp", category: "nature", description: "Sunset view" },
+            { id: Date.now() + 2045, url: "sunset1.jpg", category: "nature", description: "Sunset horizon" },
+            
+            // Adventure Photos
+            { id: Date.now() + 2046, url: "adventure.jpg", category: "adventure", description: "Adventure rafting" },
+            { id: Date.now() + 2047, url: "adventure1.jpg", category: "adventure", description: "Adventure photography" },
+            { id: Date.now() + 2048, url: "adventure2.jpg", category: "adventure", description: "Adventure sports" },
+            { id: Date.now() + 2049, url: "adventure4.jpeg", category: "adventure", description: "Extreme sports" },
+            { id: Date.now() + 2050, url: "adventure5.jpg", category: "adventure", description: "Adventure activities" },
+            { id: Date.now() + 2051, url: "adventure6.jpeg", category: "adventure", description: "Outdoor adventure" },
+            { id: Date.now() + 2052, url: "adventure3.avif", category: "adventure", description: "Adventure travel" },
+            { id: Date.now() + 2053, url: "Adventure7.jpg", category: "adventure", description: "Mountain adventure" },
+            { id: Date.now() + 2054, url: "adventure8.jpg", category: "adventure", description: "Wilderness adventure" },
+            
+            // Animal Photos
+            { id: Date.now() + 2055, url: "Animal1.jpg", category: "animals", description: "Wild animal" },
+            { id: Date.now() + 2056, url: "racoon-wild-animal-photograph_.avif", category: "animals", description: "Wild raccoon" },
+            { id: Date.now() + 2057, url: "puppy.jpg", category: "animals", description: "Cute puppy" },
+            { id: Date.now() + 2058, url: "puppy2.jpg", category: "animals", description: "Dog portrait" },
+            { id: Date.now() + 2059, url: "puppy1.jpg", category: "animals", description: "Pet photography" },
+            { id: Date.now() + 2060, url: "Animal.jpg", category: "animals", description: "Wildlife photography" },
+            { id: Date.now() + 2061, url: "animal2.webp", category: "animals", description: "Animal portrait" },
+            { id: Date.now() + 2062, url: "animal3.webp", category: "animals", description: "Animal close-up" },
+            { id: Date.now() + 2063, url: "animal4.webp", category: "animals", description: "Wildlife" },
+            { id: Date.now() + 2064, url: "Animal5.webp", category: "animals", description: "Nature wildlife" }
+        ];
+        
+        // Add to database if not already present
+        allGalleryImages.forEach(item => {
+            const exists = boundlessDB.gallery.find(g => g.url === item.url);
+            if (!exists) {
+                boundlessDB.gallery.push({
+                    id: item.id,
+                    url: item.url,
+                    category: item.category,
+                    description: item.description
+                });
+            }
+        });
+        
+        saveDatabase();
+    }
+    
+    // Load portfolio items from website
+    function loadWebsitePortfolio() {
+        const websitePortfolio = [
+            {
+                id: Date.now() + 3000,
+                title: "Sunset Photography",
+                category: "nature",
+                image: "sunset2.webp",
+                description: "Golden-hour sunsets captured in earlier projects with warm colors and calm beauty."
+            },
+            {
+                id: Date.now() + 3001,
+                title: "Wedding Photography",
+                category: "wedding",
+                image: "Wedding.jpeg",
+                description: "Our latest wedding projects showcasing love, emotions, traditions, and beautiful ceremonies."
+            },
+            {
+                id: Date.now() + 3002,
+                title: "Professional Events",
+                category: "event",
+                image: "event2.jpg",
+                description: "Recent coverage of social and corporate events with professional photography services."
+            },
+            {
+                id: Date.now() + 3003,
+                title: "Portrait Photography",
+                category: "portrait",
+                image: "Manika.jpg",
+                description: "Earlier portrait work reflecting personality, confidence, and authentic expressions."
+            },
+            {
+                id: Date.now() + 3004,
+                title: "A Special Day",
+                category: "event",
+                image: "spcial day.jpg",
+                description: "Past birthday and personal celebration photography capturing joyful moments."
+            },
+            {
+                id: Date.now() + 3005,
+                title: "Nature & Landscape",
+                category: "nature",
+                image: "flowers.jpg",
+                description: "Nature photography highlighting scenic beauty, natural light, and environmental art."
+            },
+            {
+                id: Date.now() + 3006,
+                title: "Himalayan Views",
+                category: "nature",
+                image: "himal2.jpg",
+                description: "Past Himalayan photography capturing majestic mountain ranges and serene landscapes."
+            },
+            {
+                id: Date.now() + 3007,
+                title: "Holi Festival",
+                category: "event",
+                image: "holi.jpg",
+                description: "Holi, the Festival of Colors, is a vibrant celebration of spring, joy, and unity."
+            },
+            {
+                id: Date.now() + 3008,
+                title: "Adventure Rafting",
+                category: "adventure",
+                image: "adventure.jpg",
+                description: "Action-packed adventure photography from past river rafting experiences."
+            },
+            {
+                id: Date.now() + 3009,
+                title: "Animal Photography",
+                category: "animals",
+                image: "puppy1.jpg",
+                description: "Animal photography capturing loyalty, playfulness, and beautiful pet moments."
+            }
+        ];
+        
+        // Add to database if not already present
+        websitePortfolio.forEach(item => {
+            const exists = boundlessDB.portfolio.find(p => p.image === item.image);
+            if (!exists) {
+                boundlessDB.portfolio.push(item);
+            }
+        });
+        
+        saveDatabase();
+    }
+    
+   
+  
+    
+    // Add sample booking
+    function addSampleBooking() {
+        const clients = ["Sujan Maharjan", "Priya Basnet", "Rabin Thakuri", "Saraswati Bhandari", "Kiran Ghale"];
+        const services = ["Wedding Photography", "Portrait Session", "Event Coverage", "Product Photography", "Family Photoshoot"];
+        const statuses = ["pending", "confirmed", "pending", "confirmed", "pending"];
+        const locations = ["Kathmandu", "Bhaktapur", "Lalitpur", "Pokhara", "Dhulikhel"];
+        
+        const randomIndex = Math.floor(Math.random() * clients.length);
+        
+        // Generate a future date
+        const futureDate = new Date();
+        futureDate.setDate(futureDate.getDate() + Math.floor(Math.random() * 60) + 7);
+        const formattedDate = futureDate.toISOString().split('T')[0];
+        
+        const newBooking = {
+            id: Date.now(),
+            client: clients[randomIndex],
+            service: services[randomIndex],
+            date: formattedDate,
+            phone: "98" + Math.floor(Math.random() * 90000000 + 10000000),
+            status: statuses[randomIndex],
+            location: locations[randomIndex]
+        };
+        
+        boundlessDB.bookings.push(newBooking);
+        saveDatabase();
+        loadBookings();
+        showSuccessAlert("Sample booking added!");
+    }
+    
+    // Page Load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadDatabase();
+        document.getElementById('username').focus();
+    });
+    
+    // Login Functionality
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const alert = document.getElementById('loginAlert');
+        
+        if (username === 'admin' && password === 'admin123') {
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            initializeAdminPanel();
+            showSection('dashboard');
+            refreshAllSections();
+        } else {
+            alert.style.display = 'block';
+            alert.textContent = 'Invalid credentials. Please try admin / admin123';
+            
+            this.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                this.style.animation = '';
+            }, 500);
+        }
+    });
+    
+    // Add shake animation
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('loginAlert').style.display = 'none';
+        }
+    }
+    
+    function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.add('hidden');
+        });
+        
+        // Remove active class from all nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+        });
+        
+        // Show selected section
+        document.getElementById(sectionId).classList.remove('hidden');
+        
+        // Update page title
+        const titles = {
+            'dashboard': 'Dashboard',
+            'messages': 'Messages',
+            'portfolio': 'Portfolio',
+            'gallery': 'Gallery',
+            'bookings': 'Bookings',
+            'settings': 'Settings'
+        };
+        document.getElementById('pageTitle').textContent = titles[sectionId] || 'Admin Panel';
+        
+        // Add active class to clicked link
+        const clickedLink = document.querySelector(`[href="#${sectionId}"]`);
+        if (clickedLink) {
+            clickedLink.classList.add('active');
+        }
+        
+        // Load section data
+        switch(sectionId) {
+            case 'dashboard':
+                loadDashboard();
+                break;
+            case 'messages':
+                loadMessages();
+                break;
+            case 'portfolio':
+                loadPortfolio();
+                break;
+            case 'gallery':
+                loadGallery();
+                break;
+            case 'bookings':
+                loadBookings();
+                break;
+            case 'settings':
+                loadSettings();
+                break;
+        }
+    }
+    
+    function initializeAdminPanel() {
+        loadDashboard();
+        updateMessageBadge();
+        
+        // Settings form
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveSettings();
+        });
+    }
+    
+    function refreshAllSections() {
+        loadDashboard();
+        loadMessages();
+        loadPortfolio();
+        loadGallery();
+        loadBookings();
+        updateMessageBadge();
+    }
+    
+    function showSuccessAlert(message) {
+        const alert = document.getElementById('successAlert');
+        alert.textContent = message;
+        alert.style.display = 'block';
+        setTimeout(() => {
+            alert.style.display = 'none';
+        }, 3000);
+    }
+    
+    function loadDashboard() {
+        // Update stats
+        const newMessages = boundlessDB.messages.filter(msg => !msg.read).length;
+        document.getElementById('totalMessages').textContent = boundlessDB.messages.length;
+        document.getElementById('totalPortfolio').textContent = boundlessDB.portfolio.length;
+        document.getElementById('totalGallery').textContent = boundlessDB.gallery.length;
+        document.getElementById('totalBookings').textContent = boundlessDB.bookings.length;
+        
+        // Update message badge
+        updateMessageBadge();
+        
+        // Load recent messages
+        const recentMessages = document.getElementById('recentMessages');
+        const recent = boundlessDB.messages.slice(0, 5).sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        if (recent.length === 0) {
+            recentMessages.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No messages yet</p>';
+            return;
+        }
+        
+        let html = '<table class="table"><thead><tr><th>Name</th><th>Subject</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+        
+        recent.forEach(msg => {
+            const status = msg.read ? 'Read' : 'New';
+            const statusClass = msg.read ? 'status-read' : 'status-new';
+            const date = new Date(msg.date);
+            const formattedDate = date.toLocaleDateString();
+            
+            html += `
+                <tr>
+                    <td>${msg.name}</td>
+                    <td>${msg.subject.length > 30 ? msg.subject.substring(0, 30) + '...' : msg.subject}</td>
+                    <td>${formattedDate}</td>
+                    <td><span class="status-badge ${statusClass}">${status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="viewMessage(${msg.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        html += '</tbody></table>';
+        recentMessages.innerHTML = html;
+        
+        // Load recent bookings
+        const recentBookings = document.getElementById('recentBookings');
+        const recentBookingsList = boundlessDB.bookings.slice(0, 5).sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        if (recentBookingsList.length === 0) {
+            recentBookings.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No bookings yet</p>';
+            return;
+        }
+        
+        let bookingsHtml = '<table class="table"><thead><tr><th>Client</th><th>Service</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody>';
+        
+        recentBookingsList.forEach(booking => {
+            const statusClass = booking.status === 'confirmed' ? 'status-success' : 
+                              booking.status === 'pending' ? 'status-pending' : 'status-danger';
+            
+            bookingsHtml += `
+                <tr>
+                    <td>${booking.client}</td>
+                    <td>${booking.service.length > 25 ? booking.service.substring(0, 25) + '...' : booking.service}</td>
+                    <td>${booking.date}</td>
+                    <td><span class="status-badge ${statusClass}">${booking.status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="viewBooking(${booking.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        bookingsHtml += '</tbody></table>';
+        recentBookings.innerHTML = bookingsHtml;
+    }
+    
+    function loadMessages() {
+        const table = document.getElementById('messagesTable');
+        const countElement = document.getElementById('messageCount');
+        
+        countElement.textContent = boundlessDB.messages.length;
+        
+        let filteredMessages = [];
+        if (currentMessageFilter === 'all') {
+            filteredMessages = boundlessDB.messages;
+        } else if (currentMessageFilter === 'unread') {
+            filteredMessages = boundlessDB.messages.filter(msg => !msg.read);
+        } else if (currentMessageFilter === 'read') {
+            filteredMessages = boundlessDB.messages.filter(msg => msg.read);
+        }
+        
+        // Sort by date (newest first)
+        filteredMessages.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        if (filteredMessages.length === 0) {
+            table.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px;">No messages found</td></tr>';
+            return;
+        }
+        
+        let html = '';
+        
+        filteredMessages.forEach(msg => {
+            const status = msg.read ? 'Read' : 'New';
+            const statusClass = msg.read ? 'status-read' : 'status-new';
+            const date = new Date(msg.date);
+            const formattedDate = date.toLocaleDateString();
+            
+            html += `
+                <tr>
+                    <td>${msg.name}</td>
+                    <td>${msg.email}</td>
+                    <td>${msg.subject.length > 30 ? msg.subject.substring(0, 30) + '...' : msg.subject}</td>
+                    <td>${formattedDate}</td>
+                    <td><span class="status-badge ${statusClass}">${status}</span></td>
+                    <td class="actions">
+                        <button class="btn btn-sm btn-primary" onclick="viewMessage(${msg.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteMessage(${msg.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        table.innerHTML = html;
+    }
+    
+    function filterMessages(filter) {
+        currentMessageFilter = filter;
+        
+        // Update filter buttons
+        document.querySelectorAll('.filter-buttons .filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        event.target.classList.add('active');
+        
+        loadMessages();
+    }
+    
+    function viewMessage(id) {
+        const msg = boundlessDB.messages.find(m => m.id === id);
+        if (!msg) return;
+        
+        currentMessageId = id;
+        
+        // Mark as read
+        msg.read = true;
+        saveDatabase();
+        updateMessageBadge();
+        
+        // Show modal
+        const modal = document.getElementById('messageModal');
+        const details = document.getElementById('messageDetails');
+        
+        const date = new Date(msg.date);
+        const formattedDate = date.toLocaleString();
+        
+        details.innerHTML = `
+            <div style="margin-bottom: 20px;">
+                <strong>Name:</strong> ${msg.name}<br>
+                <strong>Email:</strong> ${msg.email}<br>
+                <strong>Date:</strong> ${formattedDate}
+            </div>
+            <div style="margin-bottom: 20px;">
+                <strong>Subject:</strong> ${msg.subject}
+            </div>
+            <div>
+                <strong>Message:</strong>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 10px; white-space: pre-wrap;">
+                    ${msg.message}
+                </div>
+            </div>
+        `;
+        
+        modal.style.display = 'flex';
+        loadMessages();
+        loadDashboard();
+    }
+    
+    function closeMessageModal() {
+        document.getElementById('messageModal').style.display = 'none';
+    }
+    
+    function deleteMessage(id) {
+        if (confirm('Delete this message?')) {
+            boundlessDB.messages = boundlessDB.messages.filter(m => m.id !== id);
+            saveDatabase();
+            loadMessages();
+            loadDashboard();
+            updateMessageBadge();
+            showSuccessAlert("Message deleted successfully!");
+        }
+    }
+    
+    function deleteCurrentMessage() {
+        if (currentMessageId) {
+            deleteMessage(currentMessageId);
+            closeMessageModal();
+        }
+    }
+    
+    function clearAllMessages() {
+        if (confirm('Delete ALL messages? This cannot be undone.')) {
+            boundlessDB.messages = [];
+            saveDatabase();
+            loadMessages();
+            loadDashboard();
+            updateMessageBadge();
+            showSuccessAlert("All messages cleared!");
+        }
+    }
+    
+    function loadPortfolio() {
+        const grid = document.getElementById('portfolioGrid');
+        const countElement = document.getElementById('portfolioCount');
+        
+        countElement.textContent = boundlessDB.portfolio.length;
+        
+        if (boundlessDB.portfolio.length === 0) {
+            grid.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No portfolio items yet. Click "Load from Website" to import your portfolio.</p>';
+            return;
+        }
+        
+        let html = '';
+        
+        boundlessDB.portfolio.forEach(item => {
+            html += `
+                <div class="portfolio-item">
+                    <img src="${item.image}" alt="${item.title}" onerror="this.src='https://via.placeholder.com/300/3498db/ffffff?text=Photo'">
+                    <div class="portfolio-content">
+                        <h4>${item.title}</h4>
+                        <p>${item.description.length > 100 ? item.description.substring(0, 100) + '...' : item.description}</p>
+                        <div class="portfolio-category">${item.category}</div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="btn btn-sm btn-warning" onclick="editPortfolioItem(${item.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deletePortfolioItem(${item.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        grid.innerHTML = html;
+    }
+    
+    function openAddPortfolioModal() {
+        document.getElementById('addPortfolioModal').style.display = 'flex';
+    }
+    
+    function closeAddPortfolioModal() {
+        document.getElementById('addPortfolioModal').style.display = 'none';
+        document.getElementById('portfolioForm').reset();
+    }
+    
+    function savePortfolioItem() {
+        const title = document.getElementById('portfolioTitle').value;
+        const category = document.getElementById('portfolioCategory').value;
+        const image = document.getElementById('portfolioImage').value;
+        const description = document.getElementById('portfolioDescription').value;
+        
+        if (!title || !category || !image || !description) {
+            alert('Please fill in all fields');
+            return;
+        }
+        
+        const newItem = {
+            id: Date.now(),
+            title,
+            category,
+            image,
+            description
+        };
+        
+        boundlessDB.portfolio.push(newItem);
+        saveDatabase();
+        loadPortfolio();
+        loadDashboard();
+        closeAddPortfolioModal();
+        
+        showSuccessAlert("Portfolio item added successfully!");
+    }
+    
+    function editPortfolioItem(id) {
+        const item = boundlessDB.portfolio.find(p => p.id === id);
+        if (!item) return;
+        
+        document.getElementById('editPortfolioId').value = item.id;
+        document.getElementById('editPortfolioTitle').value = item.title;
+        document.getElementById('editPortfolioCategory').value = item.category;
+        document.getElementById('editPortfolioImage').value = item.image;
+        document.getElementById('editPortfolioDescription').value = item.description;
+        
+        document.getElementById('editPortfolioModal').style.display = 'flex';
+    }
+    
+    function closeEditPortfolioModal() {
+        document.getElementById('editPortfolioModal').style.display = 'none';
+    }
+    
+    function updatePortfolioItem() {
+        const id = parseInt(document.getElementById('editPortfolioId').value);
+        const title = document.getElementById('editPortfolioTitle').value;
+        const category = document.getElementById('editPortfolioCategory').value;
+        const image = document.getElementById('editPortfolioImage').value;
+        const description = document.getElementById('editPortfolioDescription').value;
+        
+        if (!title || !category || !image || !description) {
+            alert('Please fill in all fields');
+            return;
+        }
+        
+        const itemIndex = boundlessDB.portfolio.findIndex(p => p.id === id);
+        if (itemIndex !== -1) {
+            boundlessDB.portfolio[itemIndex] = {
+                id,
+                title,
+                category,
+                image,
+                description
+            };
+            
+            saveDatabase();
+            loadPortfolio();
+            closeEditPortfolioModal();
+            showSuccessAlert("Portfolio item updated successfully!");
+        }
+    }
+    
+    function deletePortfolioItem(id) {
+        if (confirm('Delete this portfolio item?')) {
+            boundlessDB.portfolio = boundlessDB.portfolio.filter(p => p.id !== id);
+            saveDatabase();
+            loadPortfolio();
+            loadDashboard();
+            showSuccessAlert("Portfolio item deleted successfully!");
+        }
+    }
+    
+    function loadGallery() {
+        const grid = document.getElementById('galleryGrid');
+        const countElement = document.getElementById('galleryCount');
+        
+        countElement.textContent = boundlessDB.gallery.length;
+        
+        if (boundlessDB.gallery.length === 0) {
+            grid.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">No gallery photos yet. Click "Load from Website" to import your gallery.</p>';
+            return;
+        }
+        
+        let html = '';
+        
+        boundlessDB.gallery.forEach(item => {
+            html += `
+                <div class="gallery-item">
+                    <img src="${item.url}" alt="${item.description || 'Gallery photo'}" onerror="this.src='https://via.placeholder.com/150/2ecc71/ffffff?text=Photo'">
+                    <div class="gallery-overlay">
+                        <div style="text-align: center; color: white;">
+                            <div style="font-size: 0.8rem; margin-bottom: 10px;">${item.category}</div>
+                            <div>
+                                <button class="btn btn-sm btn-danger" onclick="deleteGalleryItem(${item.id})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        grid.innerHTML = html;
+    }
+    
+    function openAddGalleryModal() {
+        document.getElementById('addGalleryModal').style.display = 'flex';
+    }
+    
+    function closeAddGalleryModal() {
+        document.getElementById('addGalleryModal').style.display = 'none';
+        document.getElementById('galleryForm').reset();
+    }
+    
+    function saveGalleryPhoto() {
+        const image = document.getElementById('galleryImage').value;
+        const category = document.getElementById('galleryCategory').value;
+        const description = document.getElementById('galleryDescription').value;
+        
+        if (!image || !category) {
+            alert('Please fill in required fields');
+            return;
+        }
+        
+        const newPhoto = {
+            id: Date.now(),
+            url: image,
+            category,
+            description
+        };
+        
+        boundlessDB.gallery.push(newPhoto);
+        saveDatabase();
+        loadGallery();
+        loadDashboard();
+        closeAddGalleryModal();
+        
+        showSuccessAlert("Photo added to gallery!");
+    }
+
+
+
+
+    
+    
+    function deleteGalleryItem(id) {
+        if (confirm('Delete this photo?')) {
+            boundlessDB.gallery = boundlessDB.gallery.filter(g => g.id !== id);
+            saveDatabase();
+            loadGallery();
+            loadDashboard();
+            showSuccessAlert("Photo deleted from gallery!");
+        }
+    }
+    
+    function loadBookings() {
+        const table = document.getElementById('bookingsTable');
+        const countElement = document.getElementById('bookingCount');
+        
+        countElement.textContent = boundlessDB.bookings.length;
+        
+        let filteredBookings = [];
+        if (currentBookingFilter === 'all') {
+            filteredBookings = boundlessDB.bookings;
+        } else if (currentBookingFilter === 'confirmed') {
+            filteredBookings = boundlessDB.bookings.filter(b => b.status === 'confirmed');
+        } else if (currentBookingFilter === 'pending') {
+            filteredBookings = boundlessDB.bookings.filter(b => b.status === 'pending');
+        } else if (currentBookingFilter === 'cancelled') {
+            filteredBookings = boundlessDB.bookings.filter(b => b.status === 'cancelled');
+        }
+        
+        // Sort by date
+        filteredBookings.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        if (filteredBookings.length === 0) {
+            table.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px;">No bookings found</td></tr>';
+            return;
+        }
+        
+        let html = '';
+        
+        filteredBookings.forEach(booking => {
+            const statusClass = booking.status === 'confirmed' ? 'status-success' : 
+                              booking.status === 'pending' ? 'status-pending' : 'status-danger';
+            
+            html += `
+                <tr>
+                    <td>${booking.client}</td>
+                    <td>${booking.service}</td>
+                    <td>${booking.date}</td>
+                    <td>${booking.phone}</td>
+                    <td><span class="status-badge ${statusClass}">${booking.status}</span></td>
+                    <td class="actions">
+                        <button class="btn btn-sm btn-success" onclick="updateBookingStatus(${booking.id}, 'confirmed')">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm btn-warning" onclick="updateBookingStatus(${booking.id}, 'pending')">
+                            <i class="fas fa-clock"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteBooking(${booking.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        
+        table.innerHTML = html;
+    }
+    
+    function filterBookings(filter) {
+        currentBookingFilter = filter;
+        
+        // Update filter buttons
+        document.querySelectorAll('.filter-buttons .filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        event.target.classList.add('active');
+        
+        loadBookings();
+    }
+    
+    function updateBookingStatus(id, status) {
+        const booking = boundlessDB.bookings.find(b => b.id === id);
+        if (booking) {
+            booking.status = status;
+            saveDatabase();
+            loadBookings();
+            showSuccessAlert("Booking status updated!");
+        }
+    }
+    
+    function deleteBooking(id) {
+        if (confirm('Delete this booking?')) {
+            boundlessDB.bookings = boundlessDB.bookings.filter(b => b.id !== id);
+            saveDatabase();
+            loadBookings();
+            loadDashboard();
+            showSuccessAlert("Booking deleted successfully!");
+        }
+    }
+    
+    function loadSettings() {
+        const settings = boundlessDB.settings;
+        document.getElementById('siteTitle').value = settings.siteTitle;
+        document.getElementById('contactEmail').value = settings.contactEmail;
+        document.getElementById('phoneNumber').value = settings.phoneNumber;
+        document.getElementById('address').value = settings.address;
+        document.getElementById('facebookUrl').value = settings.facebookUrl;
+        document.getElementById('instagramUrl').value = settings.instagramUrl;
+        document.getElementById('youtubeUrl').value = settings.youtubeUrl;
+    }
+    
+    function saveSettings() {
+        boundlessDB.settings = {
+            siteTitle: document.getElementById('siteTitle').value,
+            contactEmail: document.getElementById('contactEmail').value,
+            phoneNumber: document.getElementById('phoneNumber').value,
+            address: document.getElementById('address').value,
+            facebookUrl: document.getElementById('facebookUrl').value,
+            instagramUrl: document.getElementById('instagramUrl').value,
+            youtubeUrl: document.getElementById('youtubeUrl').value
+        };
+        
+        saveDatabase();
+        showSuccessAlert("Settings saved successfully!");
+    }
+    
+    function showWebsite() {
+        window.open('index.html', '_blank');
+    }
+    
+    function updateMessageBadge() {
+        const newMessages = boundlessDB.messages.filter(msg => !msg.read).length;
+        const badge = document.getElementById('messageBadge');
+        
+        if (newMessages > 0) {
+            badge.textContent = newMessages;
+            badge.style.display = 'inline-block';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+    
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.toggle('active');
+    }
+    
+    function clearLocalStorage() {
+        if (confirm('Clear all data from localStorage? This will reset everything.')) {
+            localStorage.clear();
+            location.reload();
+        }
+    }
+    
+    window.addEventListener('click', function(e) {
+        const modals = ['messageModal', 'addPortfolioModal', 'editPortfolioModal', 'addGalleryModal'];
+        
+        modals.forEach(modalId => {
+            const modal = document.getElementById(modalId);
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    });
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeMessageModal();
+            closeAddPortfolioModal();
+            closeEditPortfolioModal();
+            closeAddGalleryModal();
+        }
+    });
+    
+    document.getElementById('password').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+        }
+    });
+</script>
+</body>
+</html>

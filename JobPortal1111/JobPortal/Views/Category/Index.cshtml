@@ -1,0 +1,374 @@
+﻿@model JobPortal.Models.CategoryViewModel
+
+@{
+    ViewData["Title"] = "Categories";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .cat-page-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 28px;
+    }
+
+        .cat-page-top .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            color: #F43F5E;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .cat-page-top h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            margin: 0 0 4px;
+        }
+
+        .cat-page-top p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+    .btn-add-cat {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        background: linear-gradient(135deg, #F43F5E, #E11D48);
+        color: white;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s;
+        box-shadow: 0 4px 15px rgba(244,63,94,0.3);
+        white-space: nowrap;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-add-cat:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(244,63,94,0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+    /* TOOLBAR */
+    .cat-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .toolbar-search {
+        position: relative;
+        flex: 1;
+        max-width: 320px;
+    }
+
+        .toolbar-search input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 14px 9px 38px;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+            .toolbar-search input:focus {
+                border-color: #F43F5E;
+            }
+
+            .toolbar-search input::placeholder {
+                color: var(--text-muted);
+            }
+
+        .toolbar-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+    .toolbar-count {
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--text-muted);
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 14px;
+    }
+
+        .toolbar-count span {
+            color: #F43F5E;
+            font-weight: 700;
+        }
+
+    /* CAT GRID */
+    .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 14px;
+    }
+
+    .cat-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .cat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #F43F5E, #FB7185);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .cat-card:hover {
+            border-color: rgba(244,63,94,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+            .cat-card:hover::after {
+                opacity: 1;
+            }
+
+    .cat-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .cat-icon-box {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: rgba(244,63,94,0.1);
+        border: 1px solid rgba(244,63,94,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #F43F5E;
+        font-size: 18px;
+    }
+
+    .cat-num {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 3px 8px;
+    }
+
+    .cat-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text-primary);
+        letter-spacing: -0.3px;
+    }
+
+    .cat-card-actions {
+        display: flex;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+    }
+
+    .btn-cat-edit {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px;
+        background: rgba(59,130,246,0.08);
+        border: 1px solid rgba(59,130,246,0.15);
+        border-radius: 9px;
+        color: var(--accent);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-cat-edit:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            text-decoration: none;
+        }
+
+    .btn-cat-delete {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px;
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.15);
+        border-radius: 9px;
+        color: var(--danger);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-cat-delete:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            text-decoration: none;
+        }
+
+    /* EMPTY */
+    .cat-empty {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+        background: var(--bg-card);
+        border: 1px dashed var(--border);
+        border-radius: 20px;
+        text-align: center;
+        gap: 12px;
+    }
+
+        .cat-empty .e-icon {
+            width: 68px;
+            height: 68px;
+            background: rgba(244,63,94,0.08);
+            border: 1px solid rgba(244,63,94,0.15);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #F43F5E;
+            margin-bottom: 4px;
+        }
+
+        .cat-empty h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .cat-empty p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+</style>
+
+<div class="cat-page-top">
+    <div>
+        <div class="eyebrow">Management</div>
+        <h1>Categories</h1>
+        <p>Manage all job categories</p>
+    </div>
+    <a asp-action="Create" class="btn-add-cat">
+        <i class="fa fa-plus"></i> Add Category
+    </a>
+</div>
+
+<div class="cat-toolbar">
+    <div class="toolbar-search">
+        <i class="fa fa-search"></i>
+        <input type="text" id="catSearch" placeholder="Search categories..." onkeyup="filterCats()">
+    </div>
+    <div class="toolbar-count">
+        <span id="catCount">@(Model.CategoryList?.Count ?? 0)</span> categories
+    </div>
+</div>
+
+<div class="cat-grid" id="catGrid">
+    @if (Model.CategoryList != null && Model.CategoryList.Any())
+    {
+        int i = 1;
+        foreach (var item in Model.CategoryList)
+        {
+            <div class="cat-card" data-name="@item.CategoryName?.ToLower()">
+                <div class="cat-card-top">
+                    <div class="cat-icon-box"><i class="fa fa-tags"></i></div>
+                    <span class="cat-num">#@i</span>
+                </div>
+                <div class="cat-name">@item.CategoryName</div>
+                <div class="cat-card-actions">
+                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn-cat-edit">
+                        <i class="fa fa-pen"></i> Edit
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn-cat-delete"
+                       onclick="return confirm('Delete this category?')">
+                        <i class="fa fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+            i++;
+        }
+    }
+    else
+    {
+        <div class="cat-empty">
+            <div class="e-icon"><i class="fa fa-tags"></i></div>
+            <h3>No categories yet</h3>
+            <p>Add your first category to get started</p>
+            <a asp-action="Create" class="btn-add-cat" style="margin-top:8px;">
+                <i class="fa fa-plus"></i> Add Category
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function filterCats() {
+            const q = document.getElementById('catSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.cat-card');
+            let visible = 0;
+            cards.forEach(c => {
+                const match = c.dataset.name.includes(q);
+                c.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+            document.getElementById('catCount').textContent = visible;
+        }
+    </script>
+}

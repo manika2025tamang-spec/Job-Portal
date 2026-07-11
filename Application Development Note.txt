@@ -1,0 +1,105 @@
+Application Development
+
+using system; }reference of net framework namespace
+
+namespace Application Development (name space name) 
+{
+
+---(access modifier) class program (class name)
+
+....string (data type) name (variable name) ="Manika"; (Manika is variable value
+
+public static void -->return type Main()->Method
+
+
+
+Identifies
+1, [A- Z ], [a-z], [0-9], [-]
+2, 
+apple 
+12 apple
+Apple
+-apple
+@int
+
+ Class --> keyword
+@class --> identifies
+
+
+Constructor 
+Default ( parameter less )
+Parameterized (having parameter)
+constructor overloading 
+
+2.
+
+ Class Parameter
+
+
+Inheritance
+Inheritance in C# is an Object-Oriented Programming (OOP) feature where one class (child/derived class) can reuse properties and methods from another class (parent/base class). This helps avoid repeating code and makes programs easier to maintain. 💻
+
+Types of Inheritance
+Single Inheritance
+
+One class inherits from another.
+
+Animal → Dog
+2. Multilevel Inheritance
+
+A chain of inheritance.
+
+Animal → Dog → Puppy
+3. Hierarchical Inheritance
+
+Multiple classes inherit from one base class.
+
+        Animal
+       /     \
+     Dog     Cat
+
+⚠️ Multiple inheritance (class → class) is not supported in C# directly.
+But it can be achieved using interfaces.
+
+# We learn about this in class 
+
+Class
+object
+constructor ( overloading)
+static
+Method --- field
+Console application structure
+Console Method
+Inheritance main type
+Abstract class and Method
+Method overloading
+Encapsulation 
+Type parameter  
+
+# Practical 
+
+1. Code first approach 
+2. Database First Approach
+
+
+#Core
+
+Model -- Data
+View-- UI 
+Controller (service) -- BL
+
+
+# Project Name --- write a related project name 
+
+# Job Portal
+Organization ---- who organize a job for everyone
+Vendor organization -----  
+Category---- 
+Sub Category
+Job Details
+
+
+
+
+
+

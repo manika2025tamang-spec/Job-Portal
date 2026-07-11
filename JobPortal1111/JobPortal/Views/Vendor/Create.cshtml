@@ -1,0 +1,246 @@
+﻿@model JobPortal.Models.VendorViewModel
+
+@{
+    ViewData["Title"] = "Create Vendor";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .form-page-wrap {
+        max-width: 680px;
+    }
+
+    .form-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .back-circle {
+        width: 38px;
+        height: 38px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+
+        .back-circle:hover {
+            border-color: #10B981;
+            color: #10B981;
+            background: rgba(16,185,129,0.08);
+            text-decoration: none;
+        }
+
+    .form-top-text .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: #10B981;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 4px;
+    }
+
+    .form-top-text h1 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    .form-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .form-panel-header {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(16,185,129,0.04);
+    }
+
+        .form-panel-header .ph-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(16,185,129,0.12);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #10B981;
+            font-size: 13px;
+        }
+
+        .form-panel-header span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+    .form-panel-body {
+        padding: 24px;
+    }
+
+    .field-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .dark-input {
+        width: 100%;
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        padding: 11px 14px !important;
+        font-size: 13.5px !important;
+        color: var(--text-primary) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        outline: none !important;
+        transition: all 0.2s !important;
+    }
+
+        .dark-input::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        .dark-input:focus {
+            border-color: #10B981 !important;
+            box-shadow: 0 0 0 3px rgba(16,185,129,0.12) !important;
+            background: rgba(16,185,129,0.03) !important;
+        }
+
+    .field-row {
+        margin-bottom: 18px;
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 24px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-surface);
+    }
+
+    .btn-create-vendor {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 28px;
+        background: linear-gradient(135deg, #10B981, #059669);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+        box-shadow: 0 4px 14px rgba(16,185,129,0.3);
+    }
+
+        .btn-create-vendor:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(16,185,129,0.4);
+        }
+
+    .btn-cancel-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+        .btn-cancel-dark:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: none;
+        }
+</style>
+
+<div class="form-page-wrap">
+    <div class="form-top">
+        <a asp-action="Index" class="back-circle"><i class="fa fa-arrow-left"></i></a>
+        <div class="form-top-text">
+            <div class="eyebrow">Vendors</div>
+            <h1>Add New Vendor</h1>
+        </div>
+    </div>
+
+    <form asp-action="Create" enctype="multipart/form-data">
+        <div class="form-panel">
+            <div class="form-panel-header">
+                <div class="ph-icon"><i class="fa fa-store"></i></div>
+                <span>Vendor Details</span>
+            </div>
+            <div class="form-panel-body">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 field-row">
+                        <label class="field-label">Vendor Name</label>
+                        <input asp-for="VendorName" class="dark-input" placeholder="e.g. Nepal Supplies Co." />
+                        <span asp-validation-for="VendorName" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                    <div class="col-md-6 field-row">
+                        <label class="field-label">Location</label>
+                        <input asp-for="VendorLocation" class="dark-input" placeholder="e.g. Kathmandu" />
+                        <span asp-validation-for="VendorLocation" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                    <div class="col-md-6 field-row">
+                        <label class="field-label">Email Address</label>
+                        <input asp-for="VendorEmail" class="dark-input" placeholder="vendor@example.com" />
+                        <span asp-validation-for="VendorEmail" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                    <div class="col-md-6 field-row">
+                        <label class="field-label">Contact Number</label>
+                        <input asp-for="VendorContact" class="dark-input" placeholder="+977 98XXXXXXXX" />
+                        <span asp-validation-for="VendorContact" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                    <div class="col-12 field-row">
+                        <label class="field-label">Full Address</label>
+                        <input asp-for="VendorAddress" class="dark-input" placeholder="Street, City, District" />
+                        <span asp-validation-for="VendorAddress" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-create-vendor">
+                    <i class="fa fa-check"></i> Create Vendor
+                </button>
+                <a asp-action="Index" class="btn-cancel-dark">
+                    <i class="fa fa-xmark"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>

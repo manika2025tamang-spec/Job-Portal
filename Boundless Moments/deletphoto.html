@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Photo</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid #e1e1e1;
+        }
+
+        h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #202124;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        p {
+            color: #5f6368;
+            margin-bottom: 24px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            min-width: 80px;
+        }
+
+        #cancelBtn {
+            background-color: #f1f3f4;
+            color: #3c4043;
+        }
+
+        #cancelBtn:hover {
+            background-color: #e8eaed;
+            border-color: #d2d4d7;
+        }
+
+        #okBtn {
+            background-color: #1a73e8;
+            color: white;
+            border-color: #1a73e8;
+        }
+
+        #okBtn:hover {
+            background-color: #0d62d9;
+            border-color: #0d62d9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="modal">
+        <h3>Delete Photo</h3>
+        <p>Are you sure you want to delete this photo? </p>
+        <div class="buttons">
+            <button id="cancelBtn">Cancel</button>
+            <button id="okBtn">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('okBtn').addEventListener('click', function() {
+            alert('Photo has been deleted.');
+            // Add your delete logic here
+        });
+
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            alert('Deletion cancelled.');
+            // Add your cancel logic here
+        });
+    </script>
+
+</body>
+</html>

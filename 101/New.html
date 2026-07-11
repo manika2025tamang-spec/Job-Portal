@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website with Navigation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* WhatsApp Floating Button */
+        .Contact-box {
+            height: 70px;
+            width: 70px;
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            cursor: pointer;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .Contact-box:hover {
+            transform: scale(1.1);
+        }
+
+        .Contact-box i {
+            font-size: 32px;
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            background-color: rgb(9, 0, 17);
+            height: 70px;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .nav-bar h1 {
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #25D366;
+        }
+
+        /* Full Screen Background Section */
+        .second-box {
+            height: 100vh;
+            width: 100%;
+            background-image: url('https://printablegraphics.in/wp-content/uploads/2018/01/Abstract-Html-background-image.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+        }
+
+        /* Optional content box inside background */
+        .the-parent {
+            width: 300px;
+            background-color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .badge {
+            background-color: red;
+            color: white;
+            width: 80px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            text-align: center;
+            padding: 3px;
+            border-radius: 5px;
+        }
+
+        .second-box h1 {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9779800000000" target="_blank" class="Contact-box" title="Chat with us on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Login</a>
+            <a href="#">Contact</a>
+            <a href="#">About Us</a>
+        </div>
+    </div>
+
+    <!-- Full Screen Background Section -->
+    <div class="second-box">
+        <h1>Welcome To My Site</h1>
+    </div>
+
+</body>
+
+</html>

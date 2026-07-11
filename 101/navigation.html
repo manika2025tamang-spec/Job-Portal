@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Navigation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+        }
+        ul{
+            background-color: navy;
+            display: flex;
+            justify-content: end;
+            padding: 10px;
+            list-style-type: none;
+        }
+        li{
+            color: white;
+            font-size: 18px;
+            padding: 5px;
+            
+        }
+        .active{
+            color: yellow;
+        }
+        #home-content{
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .home-section{
+            background-color: tomato;
+            width: 20%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 48px;
+        }
+        .design{
+            font-size: 70px;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <ul>
+        <a href="navigation.html" class="active">
+            <li>
+                <i class="fa-regular fa-house"></i>
+                Home
+             </li>
+        </a>
+        
+        <a href="about.html">
+            <li>
+               <i class="fa-solid fa-circle-info"></i>
+                About
+            </li>
+        </a>
+        
+        <a href="contact.html">
+            <li>
+                <i class="fa-solid fa-phone"></i>
+                Contact Us
+            </li>
+        </a>
+
+        <a href="login.html">
+            <li>
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                Login
+            </li>
+        </a>
+        
+    </ul>
+    <hr>
+    <div id="home-content">
+        <div class="home-section">
+            <i class="fa-solid fa-home design"></i>
+        </div>
+        
+        <div class="home-section">
+            <i class="fa-solid fa-circle-info design"></i>
+        </div>
+        <div class="home-section">
+            <i class="fa-solid fa-barcode design"></i>
+            
+        </div>
+    </div>
+</body>
+</html>

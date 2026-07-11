@@ -1,0 +1,491 @@
+﻿@model JobPortal.Models.JobDescriptionViewModel
+
+@{
+    ViewData["Title"] = "Job Descriptions";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .jd-page-top {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 28px;
+    }
+
+        .jd-page-top .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            color: #A78BFA;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .jd-page-top h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            margin: 0 0 4px;
+        }
+
+        .jd-page-top p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+    .btn-post-job {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        background: linear-gradient(135deg, #A78BFA, #7C3AED);
+        color: white;
+        border-radius: 12px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s;
+        box-shadow: 0 4px 15px rgba(167,139,250,0.35);
+        white-space: nowrap;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-post-job:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(167,139,250,0.45);
+            color: white;
+            text-decoration: none;
+        }
+
+    /* TOOLBAR */
+    .jd-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .toolbar-search {
+        position: relative;
+        flex: 1;
+        max-width: 320px;
+    }
+
+        .toolbar-search input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 14px 9px 38px;
+            font-size: 13px;
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+            .toolbar-search input:focus {
+                border-color: #A78BFA;
+            }
+
+            .toolbar-search input::placeholder {
+                color: var(--text-muted);
+            }
+
+        .toolbar-search i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+    .toolbar-count {
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--text-muted);
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 14px;
+    }
+
+        .toolbar-count span {
+            color: #A78BFA;
+            font-weight: 700;
+        }
+
+    /* TABLE PANEL */
+    .jd-table-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .jd-table-panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .jd-table-panel-header .t-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .jd-table-panel-header .t-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(167,139,250,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A78BFA;
+            font-size: 12px;
+        }
+
+    /* JD TABLE */
+    .jd-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .jd-table thead tr {
+            background: rgba(167,139,250,0.05);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .jd-table thead th {
+            padding: 11px 18px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #A78BFA;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            white-space: nowrap;
+        }
+
+        .jd-table tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s;
+        }
+
+            .jd-table tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .jd-table tbody tr:hover {
+                background: var(--bg-hover);
+            }
+
+        .jd-table tbody td {
+            padding: 14px 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            vertical-align: middle;
+        }
+
+    .position-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .position-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: rgba(167,139,250,0.1);
+        border: 1px solid rgba(167,139,250,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #A78BFA;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .position-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 2px;
+    }
+
+    .position-edu {
+        font-size: 11.5px;
+        color: var(--text-muted);
+    }
+
+    .level-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        background: rgba(167,139,250,0.08);
+        border: 1px solid rgba(167,139,250,0.18);
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #A78BFA;
+    }
+
+    .salary-text {
+        font-size: 13px;
+        font-weight: 700;
+        color: #10B981;
+    }
+
+    .date-text {
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+    .status-pill {
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .pill-active {
+        background: rgba(16,185,129,0.1);
+        color: #10B981;
+        border: 1px solid rgba(16,185,129,0.2);
+    }
+
+    .pill-closed {
+        background: rgba(244,63,94,0.08);
+        color: #F43F5E;
+        border: 1px solid rgba(244,63,94,0.18);
+    }
+
+    .btn-tbl-edit {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        background: rgba(59,130,246,0.08);
+        border: 1px solid rgba(59,130,246,0.15);
+        border-radius: 8px;
+        color: var(--accent);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-decoration: none;
+        margin-right: 6px;
+        transition: all 0.2s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-tbl-edit:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            text-decoration: none;
+        }
+
+    .btn-tbl-delete {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        background: rgba(244,63,94,0.08);
+        border: 1px solid rgba(244,63,94,0.15);
+        border-radius: 8px;
+        color: var(--danger);
+        font-size: 11.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+        .btn-tbl-delete:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            text-decoration: none;
+        }
+
+    .row-num {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    /* EMPTY */
+    .jd-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 20px;
+        text-align: center;
+        gap: 12px;
+    }
+
+        .jd-empty .e-icon {
+            width: 72px;
+            height: 72px;
+            background: rgba(167,139,250,0.08);
+            border: 1px solid rgba(167,139,250,0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #A78BFA;
+            margin-bottom: 4px;
+        }
+
+        .jd-empty h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .jd-empty p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+</style>
+
+<!-- PAGE TOP -->
+<div class="jd-page-top">
+    <div>
+        <div class="eyebrow">Management</div>
+        <h1>Job Descriptions</h1>
+        <p>Manage and track all active job listings</p>
+    </div>
+    <a asp-action="Create" class="btn-post-job">
+        <i class="fa fa-plus"></i> Post a Job
+    </a>
+</div>
+
+<!-- TOOLBAR -->
+<div class="jd-toolbar">
+    <div class="toolbar-search">
+        <i class="fa fa-search"></i>
+        <input type="text" id="jdSearch" placeholder="Search positions..." onkeyup="filterJD()">
+    </div>
+    <div class="toolbar-count">
+        <span id="jdCount">@(Model.JobDescriptionList?.Count ?? 0)</span> jobs
+    </div>
+</div>
+
+<!-- TABLE PANEL -->
+<div class="jd-table-panel">
+    <div class="jd-table-panel-header">
+        <div class="t-title">
+            <div class="t-icon"><i class="fa fa-file-lines"></i></div>
+            Job Listings
+        </div>
+    </div>
+
+    @if (Model.JobDescriptionList != null && Model.JobDescriptionList.Any())
+    {
+        <table class="jd-table" id="jdTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Position</th>
+                    <th>Sub Category</th>
+                    <th>Level</th>
+                    <th>Vacancy</th>
+                    <th>Salary</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="jdBody">
+                @{
+                    int i = 1;
+                }
+                @foreach (var item in Model.JobDescriptionList)
+                {
+                    bool isActive = item.EndDate >= DateTime.Now;
+                    <tr data-name="@item.Position?.ToLower()">
+                        <td><span class="row-num">@i</span></td>
+                        <td>
+                            <div class="position-cell">
+                                <div class="position-icon"><i class="fa fa-briefcase"></i></div>
+                                <div>
+                                    <div class="position-name">@item.Position</div>
+                                    <div class="position-edu">@item.Education</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@item.SubCategory</td>
+                        <td><span class="level-tag">@item.Level</span></td>
+                        <td>@item.NoOfVacancy</td>
+                        <td><span class="salary-text">@item.Salary</span></td>
+                        <td><span class="date-text">@item.StartDate.ToString("MMM dd, yyyy")</span></td>
+                        <td><span class="date-text">@item.EndDate.ToString("MMM dd, yyyy")</span></td>
+                        <td>
+                            @if (isActive)
+                            {
+                                <span class="status-pill pill-active">Active</span>
+                            }
+                            else
+                            {
+                                <span class="status-pill pill-closed">Closed</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.JobDescriptionId" class="btn-tbl-edit">
+                                <i class="fa fa-pen"></i> Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.JobDescriptionId" class="btn-tbl-delete"
+                               onclick="return confirm('Delete this job?')">
+                                <i class="fa fa-trash"></i> Delete
+                            </a>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="jd-empty">
+            <div class="e-icon"><i class="fa fa-briefcase"></i></div>
+            <h3>No jobs posted yet</h3>
+            <p>Click "Post a Job" to get started</p>
+            <a asp-action="Create" class="btn-post-job" style="margin-top:8px;">
+                <i class="fa fa-plus"></i> Post a Job
+            </a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function filterJD() {
+            const q = document.getElementById('jdSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#jdBody tr');
+            let visible = 0;
+            rows.forEach(r => {
+                const match = r.dataset.name.includes(q);
+                r.style.display = match ? '' : 'none';
+                if (match) visible++;
+            });
+            document.getElementById('jdCount').textContent = visible;
+        }
+    </script>
+}

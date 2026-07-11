@@ -1,0 +1,350 @@
+﻿@model JobPortal.Models.OrganizationViewModel
+
+@{
+    ViewData["Title"] = "Edit Organization";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .form-page-wrap {
+        max-width: 720px;
+    }
+
+    .form-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .back-circle {
+        width: 38px;
+        height: 38px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+
+        .back-circle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(59,130,246,0.08);
+            text-decoration: none;
+        }
+
+    .form-top-text .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--warning);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 4px;
+    }
+
+    .form-top-text h1 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    .form-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .form-panel-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .form-panel-header .ph-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(245,158,11,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--warning);
+            font-size: 13px;
+        }
+
+        .form-panel-header span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+    .form-panel-body {
+        padding: 24px;
+    }
+
+    .field-label {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .dark-input {
+        width: 100%;
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        padding: 11px 14px !important;
+        font-size: 13.5px !important;
+        color: var(--text-primary) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        outline: none !important;
+        transition: border-color 0.2s !important;
+    }
+
+        .dark-input::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        .dark-input:focus {
+            border-color: var(--warning) !important;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.12) !important;
+            background: rgba(245,158,11,0.03) !important;
+        }
+
+    .current-logo-box {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+
+        .current-logo-box img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        .current-logo-box .logo-info .logo-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .current-logo-box .logo-info p {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+    .upload-zone {
+        border: 1.5px dashed rgba(245,158,11,0.3);
+        border-radius: 12px;
+        padding: 22px 20px;
+        text-align: center;
+        background: rgba(245,158,11,0.03);
+        transition: all 0.2s;
+        cursor: pointer;
+    }
+
+        .upload-zone:hover {
+            border-color: var(--warning);
+            background: rgba(245,158,11,0.06);
+        }
+
+        .upload-zone .upload-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(245,158,11,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--warning);
+            font-size: 18px;
+            margin: 0 auto 10px;
+        }
+
+        .upload-zone p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 0 0 3px;
+            font-weight: 500;
+        }
+
+        .upload-zone small {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .upload-zone input[type="file"] {
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+    .form-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 20px 0;
+    }
+
+    .form-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 24px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-surface);
+    }
+
+    .btn-update {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 28px;
+        background: linear-gradient(135deg, #F59E0B, #F97316);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+        box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+    }
+
+        .btn-update:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(245,158,11,0.4);
+        }
+
+    .btn-cancel-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+        .btn-cancel-dark:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: none;
+        }
+</style>
+
+<div class="form-page-wrap">
+    <div class="form-top">
+        <a asp-action="Index" class="back-circle"><i class="fa fa-arrow-left"></i></a>
+        <div class="form-top-text">
+            <div class="eyebrow">Editing</div>
+            <h1>Update Organization</h1>
+        </div>
+    </div>
+
+    <form asp-action="Edit" enctype="multipart/form-data">
+        <div class="form-panel">
+            <div class="form-panel-header">
+                <div class="ph-icon"><i class="fa fa-pen"></i></div>
+                <span>Edit Organization Details</span>
+            </div>
+            <div class="form-panel-body">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input asp-for="OrgId" hidden />
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="field-label">Organization Name</label>
+                        <input asp-for="OrgName" class="dark-input" placeholder="e.g. Tech Nepal Pvt. Ltd." />
+                        <span asp-validation-for="OrgName" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">Location</label>
+                        <input asp-for="OrgLocation" class="dark-input" placeholder="e.g. Kathmandu" />
+                        <span asp-validation-for="OrgLocation" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="field-label">Email Address</label>
+                        <input asp-for="OrgEmail" class="dark-input" placeholder="org@example.com" />
+                        <span asp-validation-for="OrgEmail" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">Contact Number</label>
+                        <input asp-for="OrgContact" class="dark-input" placeholder="+977 98XXXXXXXX" />
+                        <span asp-validation-for="OrgContact" class="text-danger" style="font-size:11px;"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="field-label">Full Address</label>
+                    <input asp-for="OrgAddress" class="dark-input" placeholder="Street, City, District" />
+                    <span asp-validation-for="OrgAddress" class="text-danger" style="font-size:11px;"></span>
+                </div>
+
+                <div class="form-divider"></div>
+
+                <label class="field-label">Organization Logo</label>
+                @if (!string.IsNullOrEmpty(Model.OrgImage))
+                {
+                    <div class="current-logo-box">
+                        <img src="@Model.OrgImage.Replace("~", "")" />
+                        <div class="logo-info">
+                            <div class="logo-label">Current Logo</div>
+                            <p>Upload a new image below to replace it</p>
+                        </div>
+                    </div>
+                }
+                <div class="upload-zone">
+                    <div class="upload-icon"><i class="fa fa-cloud-arrow-up"></i></div>
+                    <p>Drop new logo here or click to browse</p>
+                    <small>PNG, JPG up to 2MB</small>
+                    <input type="file" name="file" />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-update">
+                    <i class="fa fa-check"></i> Update Organization
+                </button>
+                <a asp-action="Index" class="btn-cancel-dark">
+                    <i class="fa fa-xmark"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>

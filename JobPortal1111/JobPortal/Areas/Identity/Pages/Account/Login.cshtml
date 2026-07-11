@@ -1,0 +1,611 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Login - Elevate Workforce Solutions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            background: #0D1117;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Animated background blobs */
+            body::before {
+                content: '';
+                position: absolute;
+                width: 600px;
+                height: 600px;
+                background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+                top: -200px;
+                left: -200px;
+                border-radius: 50%;
+                animation: float 8s ease-in-out infinite;
+            }
+
+            body::after {
+                content: '';
+                position: absolute;
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+                bottom: -150px;
+                right: -150px;
+                border-radius: 50%;
+                animation: float 10s ease-in-out infinite reverse;
+            }
+
+        @@keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        .login-container {
+            display: flex;
+            width: 980px;
+            min-height: 620px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.07);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* LEFT PANEL */
+        .left-panel {
+            flex: 1.1;
+            background: linear-gradient(135deg, #0f1923 0%, #0d1b2a 50%, #091525 100%);
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .left-panel::before {
+                content: '';
+                position: absolute;
+                width: 350px;
+                height: 350px;
+                background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 65%);
+                bottom: -80px;
+                left: -80px;
+                border-radius: 50%;
+            }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #3B82F6, #6366F1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+            .logo-text span {
+                color: #3B82F6;
+            }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+            .hero-content h1 {
+                font-size: 34px;
+                font-weight: 800;
+                color: white;
+                line-height: 1.25;
+                margin-bottom: 16px;
+                letter-spacing: -0.5px;
+            }
+
+                .hero-content h1 em {
+                    font-style: normal;
+                    color: #3B82F6;
+                }
+
+            .hero-content p {
+                font-size: 15px;
+                color: rgba(255,255,255,0.55);
+                line-height: 1.75;
+                margin-bottom: 36px;
+            }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 36px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 18px;
+            backdrop-filter: blur(10px);
+        }
+
+            .stat-card .number {
+                font-size: 24px;
+                font-weight: 800;
+                color: #3B82F6;
+                display: block;
+                margin-bottom: 4px;
+            }
+
+            .stat-card .label {
+                font-size: 12px;
+                color: rgba(255,255,255,0.5);
+            }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.65);
+        }
+
+            .feature-item .icon {
+                width: 30px;
+                height: 30px;
+                background: rgba(59,130,246,0.15);
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #3B82F6;
+                font-size: 12px;
+                flex-shrink: 0;
+            }
+
+        /* RIGHT PANEL */
+        .right-panel {
+            flex: 1;
+            background: #161B27;
+            padding: 50px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-text {
+            margin-bottom: 28px;
+        }
+
+            .welcome-text .eyebrow {
+                font-size: 12px;
+                font-weight: 600;
+                color: #3B82F6;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                margin-bottom: 8px;
+            }
+
+            .welcome-text h2 {
+                font-size: 26px;
+                font-weight: 800;
+                color: white;
+                letter-spacing: -0.5px;
+                margin-bottom: 6px;
+            }
+
+            .welcome-text p {
+                font-size: 14px;
+                color: rgba(255,255,255,0.4);
+            }
+
+        /* Role Toggle */
+        .role-toggle {
+            display: flex;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 5px;
+            margin-bottom: 24px;
+            gap: 5px;
+        }
+
+        .role-btn {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+            .role-btn.active {
+                background: linear-gradient(135deg, #3B82F6, #6366F1);
+                color: white;
+                box-shadow: 0 4px 15px rgba(59,130,246,0.35);
+            }
+
+        .role-hint-box {
+            background: rgba(59,130,246,0.08);
+            border: 1px solid rgba(59,130,246,0.2);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 12.5px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .role-hint-box i {
+                color: #3B82F6;
+            }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+            .input-wrapper i {
+                position: absolute;
+                left: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: rgba(255,255,255,0.25);
+                font-size: 14px;
+            }
+
+        .form-control {
+            background: rgba(255,255,255,0.05) !important;
+            border: 1.5px solid rgba(255,255,255,0.08) !important;
+            border-radius: 12px !important;
+            padding: 13px 16px 13px 42px !important;
+            font-size: 14px !important;
+            color: white !important;
+            transition: all 0.2s !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            width: 100%;
+        }
+
+            .form-control::placeholder {
+                color: rgba(255,255,255,0.2) !important;
+            }
+
+            .form-control:focus {
+                border-color: #3B82F6 !important;
+                box-shadow: 0 0 0 3px rgba(59,130,246,0.15) !important;
+                background: rgba(59,130,246,0.05) !important;
+                outline: none !important;
+            }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .remember-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            cursor: pointer;
+        }
+
+            .remember-label input[type="checkbox"] {
+                accent-color: #3B82F6;
+                width: 15px;
+                height: 15px;
+            }
+
+        .forgot-link {
+            font-size: 13px;
+            color: #3B82F6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .forgot-link:hover {
+                color: #60A5FA;
+            }
+
+        .btn-signin {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+        }
+
+            .btn-signin:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(59,130,246,0.45);
+            }
+
+            .btn-signin:active {
+                transform: translateY(0);
+            }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+            color: rgba(255,255,255,0.15);
+            font-size: 12px;
+        }
+
+            .divider::before, .divider::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: rgba(255,255,255,0.08);
+            }
+
+        .register-link {
+            text-align: center;
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.35);
+        }
+
+            .register-link a {
+                color: #3B82F6;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+                .register-link a:hover {
+                    color: #60A5FA;
+                }
+
+        @@media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                width: 95%;
+            }
+
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa fa-briefcase"></i></div>
+                <div class="logo-text">Job<span>Entry</span></div>
+            </div>
+
+            <div class="hero-content">
+                <h1>Find Your <em>Dream Job</em> in Nepal</h1>
+                <p>Connect with top employers and thousands of verified opportunities across Nepal's fastest-growing industries.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="number">1,200+</span>
+                        <span class="label">Active Jobs</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">340+</span>
+                        <span class="label">Companies</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">8,500+</span>
+                        <span class="label">Placements</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="number">98%</span>
+                        <span class="label">Satisfaction</span>
+                    </div>
+                </div>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="icon"><i class="fa fa-shield-alt"></i></div>
+                        <span>Safe & verified employer listings</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fa fa-bolt"></i></div>
+                        <span>Instant job alerts & notifications</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fa fa-user-check"></i></div>
+                        <span>Smart profile matching system</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="font-size:12px; color:rgba(255,255,255,0.2);">© 2025 JobEntry Nepal. All rights reserved.</div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+            <div class="welcome-text">
+                <div class="eyebrow">Welcome Back</div>
+                <h2>Sign in to your account</h2>
+                <p>Don't have an account? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" style="color:#3B82F6; font-weight:600; text-decoration:none;">Create one free</a></p>
+            </div>
+
+            <!-- Role Toggle -->
+            <div class="role-toggle">
+                <button type="button" class="role-btn active" id="tab-seeker" onclick="switchTab('seeker')">
+                    <i class="fa fa-user"></i> Job Seeker
+                </button>
+                <button type="button" class="role-btn" id="tab-employer" onclick="switchTab('employer')">
+                    <i class="fa fa-building"></i> Employer
+                </button>
+            </div>
+
+            <div class="role-hint-box">
+                <i class="fa fa-info-circle"></i>
+                <span id="role-hint">Sign in to browse and apply for jobs across Nepal</span>
+            </div>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fa fa-envelope"></i>
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    </div>
+                    <span asp-validation-for="Input.Email" class="text-danger" style="font-size:12px;"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fa fa-lock"></i>
+                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="Enter your password" />
+                    </div>
+                    <span asp-validation-for="Input.Password" class="text-danger" style="font-size:12px;"></span>
+                </div>
+
+                <div class="remember-row">
+                    <label class="remember-label">
+                        <input type="checkbox" asp-for="Input.RememberMe" />
+                        Remember me
+                    </label>
+                    <a asp-page="./ForgotPassword" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-signin" id="login-btn">
+                    <i class="fa fa-sign-in-alt me-2"></i> Sign In as Job Seeker
+                </button>
+
+                <div class="divider">or</div>
+
+                <div class="register-link">
+                    New to JobEntry? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Create free account</a>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function switchTab(role) {
+            const seekerTab = document.getElementById('tab-seeker');
+            const employerTab = document.getElementById('tab-employer');
+            const hint = document.getElementById('role-hint');
+            const btn = document.getElementById('login-btn');
+
+            if (role === 'seeker') {
+                seekerTab.classList.add('active');
+                employerTab.classList.remove('active');
+                hint.textContent = 'Sign in to browse and apply for jobs across Nepal';
+                btn.innerHTML = '<i class="fa fa-sign-in-alt me-2"></i> Sign In as Job Seeker';
+            } else {
+                employerTab.classList.add('active');
+                seekerTab.classList.remove('active');
+                hint.textContent = 'Sign in to post jobs and manage your applications';
+                btn.innerHTML = '<i class="fa fa-sign-in-alt me-2"></i> Sign In as Employer';
+            }
+        }
+    </script>
+
+    @section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+    }
+
+</body>
+</html>

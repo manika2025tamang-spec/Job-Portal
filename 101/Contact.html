@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation</title>
+    <style>
+        ul{
+          background-color: navy;
+         display: flex;
+         justify-content: center;
+         padding: 10px;
+         list-style-type: none;
+        
+        }
+        li{
+
+          color: white;
+         font-size: 18px;
+          padding: 5px;
+        }
+        input{
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .active{
+            color: yellow;
+        }
+        #proactive{
+        font-size: 30px;
+        font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <ul>
+        <a href="navigation.html">
+           <li class="active">
+           Home 
+        </li> 
+        </a>
+
+<a href="About.html">
+    <li id="proactive">
+            About
+        </li>
+        <li>
+</a>
+     <a href="Contact.html">
+        <li>
+            Contact
+           
+        </li>
+     </a>
+        <a href="Login.html">
+           <li>
+            Login
+        </li> 
+        </a>
+         
+    </ul>
+    <hr>
+    <h1>contact us</h1>
+    <form>action="">
+        <input type="text"placeholder="enter your name">
+        <input type="number"placeholder="enter your number">
+        <input type="email"placeholder="enter your email">
+        <input type="password"placeholder="enter your password">
+        <input type="date">
+        <input type="datetime-local">
+        <input type="color">
+        <input type="file"> 
+        <input type="checkbox" name="" id=""> I agree to this term
+
+        <input type="radio" name="gender">Male
+        <input type="radio" name="gender">Female
+        <input type="radio" name="gender">Confused one
+
+        <select name="" id="">
+            <option value="math">Math</option>
+            <option value="science">science</option>
+            <option value="Social">social</option>
+            <option value="Opt.Math">Opt.Math</option>
+        </select>
+
+        <button type="submit">submit</button>
+        <button type="reset">reset</button>
+
+    </form>
+</body>
+</html>

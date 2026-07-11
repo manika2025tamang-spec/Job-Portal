@@ -1,0 +1,876 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_JobPortalLayout";
+}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #0f0f13;
+        color: #fff;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 92vh;
+        background: linear-gradient(135deg, #0f0f13 0%, #1a1a2e 50%, #16213e 100%);
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 60px 0;
+    }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(167,139,250,0.1) 0%, transparent 70%);
+            bottom: -50px;
+            left: -50px;
+            border-radius: 50%;
+        }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(99,102,241,0.15);
+        border: 1px solid rgba(99,102,241,0.3);
+        color: #a78bfa;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 5vw, 64px);
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 20px;
+    }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+    .hero p {
+        font-size: 17px;
+        color: #94a3b8;
+        max-width: 520px;
+        line-height: 1.7;
+        margin-bottom: 36px;
+    }
+
+    .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary-hero {
+        background: linear-gradient(135deg, #6366f1, #a78bfa);
+        color: white;
+        border: none;
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 8px 24px rgba(99,102,241,0.35);
+    }
+
+        .btn-primary-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(99,102,241,0.5);
+            color: white;
+            text-decoration: none;
+        }
+
+    .btn-outline-hero {
+        background: transparent;
+        color: #e2e8f0;
+        border: 1px solid rgba(255,255,255,0.2);
+        padding: 14px 32px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+
+        .btn-outline-hero:hover {
+            border-color: #6366f1;
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+    .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 48px;
+        flex-wrap: wrap;
+    }
+
+    .stat-item h3 {
+        font-size: 28px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366f1, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .stat-item p {
+        font-size: 13px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    /* SEARCH BAR */
+    .search-section {
+        background: #13131a;
+        padding: 40px 0;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .search-box {
+        background: #1e1e2e;
+        border: 1px solid rgba(99,102,241,0.2);
+        border-radius: 16px;
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .search-input {
+        flex: 1;
+        min-width: 180px;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #fff;
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+
+        .search-input::placeholder {
+            color: #475569;
+        }
+
+    .search-divider {
+        width: 1px;
+        height: 30px;
+        background: rgba(255,255,255,0.08);
+    }
+
+    .search-select {
+        background: transparent;
+        border: none;
+        outline: none;
+        color: #94a3b8;
+        font-size: 14px;
+        padding: 10px 14px;
+        min-width: 130px;
+    }
+
+        .search-select option {
+            background: #1e1e2e;
+        }
+
+    .btn-search {
+        background: linear-gradient(135deg, #6366f1, #a78bfa);
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    /* CATEGORIES */
+    .section {
+        padding: 80px 0;
+    }
+
+    .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #6366f1;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .section-title {
+        font-size: clamp(26px, 3vw, 40px);
+        font-weight: 800;
+        margin-bottom: 16px;
+    }
+
+    .section-sub {
+        color: #64748b;
+        font-size: 15px;
+        max-width: 500px;
+        margin: 0 auto 48px;
+        line-height: 1.6;
+    }
+
+    .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+
+    .cat-card {
+        background: #1a1a2e;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 16px;
+        padding: 28px 20px;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: block;
+    }
+
+        .cat-card:hover {
+            border-color: rgba(99,102,241,0.4);
+            background: rgba(99,102,241,0.08);
+            transform: translateY(-4px);
+            text-decoration: none;
+        }
+
+    .cat-icon {
+        width: 52px;
+        height: 52px;
+        background: rgba(99,102,241,0.1);
+        border: 1px solid rgba(99,102,241,0.2);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        font-size: 20px;
+        color: #a78bfa;
+        transition: all 0.3s;
+    }
+
+    .cat-card:hover .cat-icon {
+        background: rgba(99,102,241,0.2);
+        color: #6366f1;
+    }
+
+    .cat-card h6 {
+        color: #e2e8f0;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .cat-card span {
+        color: #475569;
+        font-size: 12px;
+    }
+
+    /* JOBS */
+    .jobs-section {
+        background: #13131a;
+        padding: 80px 0;
+    }
+
+    .job-card {
+        background: #1a1a2e;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 16px;
+        transition: all 0.3s;
+        text-decoration: none;
+    }
+
+        .job-card:hover {
+            border-color: rgba(99,102,241,0.3);
+            background: rgba(99,102,241,0.05);
+            transform: translateX(4px);
+            text-decoration: none;
+        }
+
+    .job-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        background: rgba(99,102,241,0.1);
+        border: 1px solid rgba(99,102,241,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6366f1;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .job-info {
+        flex: 1;
+    }
+
+        .job-info h5 {
+            color: #e2e8f0;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+    .job-meta {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+        .job-meta span {
+            color: #64748b;
+            font-size: 12.5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .job-meta i {
+            color: #6366f1;
+            font-size: 11px;
+        }
+
+    .job-badge {
+        background: rgba(99,102,241,0.1);
+        border: 1px solid rgba(99,102,241,0.2);
+        color: #a78bfa;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .btn-apply-sm {
+        background: linear-gradient(135deg, #6366f1, #a78bfa);
+        color: white;
+        border: none;
+        padding: 9px 20px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: all 0.2s;
+    }
+
+        .btn-apply-sm:hover {
+            color: white;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+    /* HOW IT WORKS */
+    .steps-section {
+        padding: 80px 0;
+    }
+
+    .step-card {
+        background: #1a1a2e;
+        border: 1px solid rgba(255,255,255,0.06);
+        border-radius: 20px;
+        padding: 36px 28px;
+        position: relative;
+        height: 100%;
+        transition: all 0.3s;
+    }
+
+        .step-card:hover {
+            border-color: rgba(99,102,241,0.3);
+            transform: translateY(-4px);
+        }
+
+    .step-num {
+        font-size: 48px;
+        font-weight: 900;
+        background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(167,139,250,0.05));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1;
+        margin-bottom: 20px;
+    }
+
+    .step-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(99,102,241,0.1);
+        border: 1px solid rgba(99,102,241,0.2);
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #a78bfa;
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+
+    .step-card h5 {
+        color: #e2e8f0;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .step-card p {
+        color: #64748b;
+        font-size: 13.5px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* CTA */
+    .cta-section {
+        background: linear-gradient(135deg, #1a1a2e, #16213e);
+        border-top: 1px solid rgba(99,102,241,0.15);
+        border-bottom: 1px solid rgba(99,102,241,0.15);
+        padding: 80px 0;
+        text-align: center;
+    }
+
+        .cta-section h2 {
+            font-size: clamp(28px, 3vw, 44px);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 36px;
+        }
+
+    /* FOOTER */
+    .main-footer {
+        background: #0a0a0f;
+        padding: 60px 0 30px;
+        border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-brand {
+        font-size: 22px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366f1, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 12px;
+    }
+
+    .footer-desc {
+        color: #475569;
+        font-size: 13.5px;
+        line-height: 1.6;
+        max-width: 260px;
+    }
+
+    .footer-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 16px;
+    }
+
+    .footer-links {
+        list-style: none;
+        padding: 0;
+    }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 13.5px;
+            transition: color 0.2s;
+        }
+
+            .footer-links a:hover {
+                color: #a78bfa;
+            }
+
+    .footer-bottom {
+        border-top: 1px solid rgba(255,255,255,0.05);
+        margin-top: 48px;
+        padding-top: 24px;
+        color: #334155;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: gap;
+    }
+
+    /* OVERRIDE LAYOUT NAV */
+    header nav {
+        background: rgba(15,15,19,0.95) !important;
+        border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+        backdrop-filter: blur(12px);
+    }
+
+        header nav .navbar-brand {
+            font-weight: 800;
+            font-size: 18px;
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header nav .nav-link {
+            color: #94a3b8 !important;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+            header nav .nav-link:hover {
+                color: #a78bfa !important;
+            }
+
+    .container {
+        max-width: 1200px;
+    }
+</style>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7 hero-content">
+                <div class="hero-badge">
+                    <span>🚀</span> Nepal's #1 Job Platform
+                </div>
+                <h1>Find Your Dream <span>Career</span> Today</h1>
+                <p>Connect with top companies across Nepal. Thousands of jobs waiting for the right talent — that's you.</p>
+                <div class="hero-btns">
+                    <a asp-controller="Applicant" asp-action="Jobs" class="btn-primary-hero">Browse Jobs</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn-outline-hero">Post a Job</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>2,400+</h3>
+                        <p>Active Jobs</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>850+</h3>
+                        <p>Companies</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>12,000+</h3>
+                        <p>Candidates</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+                <div style="position:relative; width:340px; height:340px;">
+                    <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle,rgba(99,102,241,0.2),transparent 70%);border-radius:50%;"></div>
+                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:160px;height:160px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:60px;">💼</div>
+                    <div style="position:absolute;top:20px;right:20px;background:#1a1a2e;border:1px solid rgba(99,102,241,0.2);border-radius:12px;padding:12px 16px;font-size:13px;color:#e2e8f0;font-weight:600;">✅ Job Posted!</div>
+                    <div style="position:absolute;bottom:40px;left:10px;background:#1a1a2e;border:1px solid rgba(99,102,241,0.2);border-radius:12px;padding:12px 16px;font-size:13px;color:#e2e8f0;font-weight:600;">🎯 Match Found</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-box">
+            <i class="fa fa-search" style="color:#6366f1;padding:0 10px;font-size:16px;"></i>
+            <input type="text" class="search-input" placeholder="Job title, keyword..." />
+            <div class="search-divider"></div>
+            <select class="search-select">
+                <option>All Categories</option>
+                <option>IT & Software</option>
+                <option>Marketing</option>
+                <option>Finance</option>
+                <option>HR</option>
+                <option>Design</option>
+            </select>
+            <div class="search-divider"></div>
+            <select class="search-select">
+                <option>All Locations</option>
+                <option>Kathmandu</option>
+                <option>Pokhara</option>
+                <option>Lalitpur</option>
+                <option>Bhaktapur</option>
+            </select>
+            <button class="btn-search">🔍 Search Jobs</button>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" style="background:#0f0f13;">
+    <div class="container">
+        <div class="text-center">
+            <div class="section-label">Explore</div>
+            <h2 class="section-title">Browse By Category</h2>
+            <p class="section-sub">Find jobs that match your skills and passion across multiple industries.</p>
+        </div>
+        <div class="cat-grid">
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-laptop-code"></i></div>
+                <h6>IT & Software</h6>
+                <span>245 Jobs</span>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-chart-line"></i></div>
+                <h6>Marketing</h6>
+                <span>138 Jobs</span>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-headset"></i></div>
+                <h6>Customer Service</h6>
+                <span>92 Jobs</span>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-user-tie"></i></div>
+                <h6>Human Resource</h6>
+                <span>67 Jobs</span>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-coins"></i></div>
+                <h6>Finance</h6>
+                <span>110 Jobs</span>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-drafting-compass"></i></div>
+                <h6>Design</h6>
+                <span>85 Jobs</span>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-book-reader"></i></div>
+                <h6>Education</h6>
+                <span>54 Jobs</span>
+            </a>
+            <a href="#" class="cat-card">
+                <div class="cat-icon"><i class="fa fa-tasks"></i></div>
+                <h6>Management</h6>
+                <span>73 Jobs</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED JOBS -->
+<section class="jobs-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">Opportunities</div>
+            <h2 class="section-title">Featured Jobs</h2>
+            <p class="section-sub">Hand-picked opportunities from top employers in Nepal.</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <a href="#" class="job-card">
+                    <div class="job-logo"><i class="fa fa-code"></i></div>
+                    <div class="job-info">
+                        <h5>Software Engineer</h5>
+                        <div class="job-meta">
+                            <span><i class="fa fa-map-marker-alt"></i>Kathmandu</span>
+                            <span><i class="fa fa-money-bill"></i>Rs. 50,000–80,000</span>
+                        </div>
+                    </div>
+                    <span class="job-badge">Full Time</span>
+                </a>
+                <a href="#" class="job-card">
+                    <div class="job-logo"><i class="fa fa-chart-pie"></i></div>
+                    <div class="job-info">
+                        <h5>Marketing Manager</h5>
+                        <div class="job-meta">
+                            <span><i class="fa fa-map-marker-alt"></i>Pokhara</span>
+                            <span><i class="fa fa-money-bill"></i>Rs. 35,000–55,000</span>
+                        </div>
+                    </div>
+                    <span class="job-badge">Full Time</span>
+                </a>
+                <a href="#" class="job-card">
+                    <div class="job-logo"><i class="fa fa-paint-brush"></i></div>
+                    <div class="job-info">
+                        <h5>UI/UX Designer</h5>
+                        <div class="job-meta">
+                            <span><i class="fa fa-map-marker-alt"></i>Lalitpur</span>
+                            <span><i class="fa fa-money-bill"></i>Rs. 40,000–60,000</span>
+                        </div>
+                    </div>
+                    <span class="job-badge">Remote</span>
+                </a>
+            </div>
+            <div class="col-lg-6">
+                <a href="#" class="job-card">
+                    <div class="job-logo"><i class="fa fa-database"></i></div>
+                    <div class="job-info">
+                        <h5>Data Analyst</h5>
+                        <div class="job-meta">
+                            <span><i class="fa fa-map-marker-alt"></i>Kathmandu</span>
+                            <span><i class="fa fa-money-bill"></i>Rs. 45,000–70,000</span>
+                        </div>
+                    </div>
+                    <span class="job-badge">Full Time</span>
+                </a>
+                <a href="#" class="job-card">
+                    <div class="job-logo"><i class="fa fa-users"></i></div>
+                    <div class="job-info">
+                        <h5>HR Manager</h5>
+                        <div class="job-meta">
+                            <span><i class="fa fa-map-marker-alt"></i>Bhaktapur</span>
+                            <span><i class="fa fa-money-bill"></i>Rs. 30,000–45,000</span>
+                        </div>
+                    </div>
+                    <span class="job-badge">Part Time</span>
+                </a>
+                <a href="#" class="job-card">
+                    <div class="job-logo"><i class="fa fa-mobile-alt"></i></div>
+                    <div class="job-info">
+                        <h5>Mobile Developer</h5>
+                        <div class="job-meta">
+                            <span><i class="fa fa-map-marker-alt"></i>Kathmandu</span>
+                            <span><i class="fa fa-money-bill"></i>Rs. 55,000–85,000</span>
+                        </div>
+                    </div>
+                    <span class="job-badge">Full Time</span>
+                </a>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="Applicant" asp-action="Jobs" class="btn-primary-hero">View All Jobs →</a>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps-section" style="background:#0f0f13;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <div class="section-label">Process</div>
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">Get hired in 3 simple steps. It's fast, easy, and free.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <div class="step-icon"><i class="fa fa-user-plus"></i></div>
+                    <h5>Create Your Account</h5>
+                    <p>Sign up for free and build your professional profile to stand out to employers.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <div class="step-icon"><i class="fa fa-search"></i></div>
+                    <h5>Find The Right Job</h5>
+                    <p>Browse thousands of jobs, filter by category, location, and salary to find your match.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <div class="step-icon"><i class="fa fa-paper-plane"></i></div>
+                    <h5>Apply With One Click</h5>
+                    <p>Submit your application instantly and track your status in real time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Start Your <span style="background:linear-gradient(135deg,#6366f1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Journey?</span></h2>
+        <p>Join thousands of professionals already using JobEntry to land their dream job.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a asp-controller="Applicant" asp-action="Jobs" class="btn-primary-hero">Browse Jobs</a>
+            <a asp-controller="Account" asp-action="Register" class="btn-outline-hero">Get Started Free</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="footer-brand">JobEntry</div>
+                <p class="footer-desc">Nepal's leading job portal connecting talent with opportunity since 2024.</p>
+            </div>
+            <div class="col-lg-2 col-6">
+                <div class="footer-title">For Job Seekers</div>
+                <ul class="footer-links">
+                    <li><a href="#">Browse Jobs</a></li>
+                    <li><a href="#">My Applications</a></li>
+                    <li><a href="#">My Profile</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-6">
+                <div class="footer-title">For Employers</div>
+                <ul class="footer-links">
+                    <li><a href="#">Post a Job</a></li>
+                    <li><a href="#">Browse Talent</a></li>
+                    <li><a href="#">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-6">
+                <div class="footer-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 JobEntry. All rights reserved.</span>
+            <span style="color:#334155;">Made with ❤️ in Nepal</span>
+        </div>
+    </div>
+</footer>

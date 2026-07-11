@@ -1,0 +1,220 @@
+﻿@model JobPortal.Models.CategoryViewModel
+
+@{
+    ViewData["Title"] = "Create Category";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .cat-create-wrap {
+        max-width: 480px;
+    }
+
+    .cat-page-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .back-circle {
+        width: 38px;
+        height: 38px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+
+        .back-circle:hover {
+            border-color: #F43F5E;
+            color: #F43F5E;
+            background: rgba(244,63,94,0.08);
+            text-decoration: none;
+        }
+
+    .cat-page-top-text .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: #F43F5E;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 4px;
+    }
+
+    .cat-page-top-text h1 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    .cat-form-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .cat-form-header {
+        padding: 18px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(244,63,94,0.04);
+    }
+
+        .cat-form-header .ph-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(244,63,94,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F43F5E;
+            font-size: 13px;
+        }
+
+        .cat-form-header span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+    .cat-form-body {
+        padding: 24px;
+    }
+
+    .field-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .dark-input {
+        width: 100%;
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        font-size: 13.5px !important;
+        color: var(--text-primary) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        outline: none !important;
+        transition: all 0.2s !important;
+    }
+
+        .dark-input::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        .dark-input:focus {
+            border-color: #F43F5E !important;
+            box-shadow: 0 0 0 3px rgba(244,63,94,0.12) !important;
+            background: rgba(244,63,94,0.03) !important;
+        }
+
+    .cat-form-footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 24px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-surface);
+    }
+
+    .btn-create-cat {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 28px;
+        background: linear-gradient(135deg, #F43F5E, #E11D48);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+        box-shadow: 0 4px 14px rgba(244,63,94,0.3);
+    }
+
+        .btn-create-cat:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(244,63,94,0.4);
+        }
+
+    .btn-cancel-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+        .btn-cancel-dark:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: none;
+        }
+</style>
+
+<div class="cat-create-wrap">
+    <div class="cat-page-top">
+        <a asp-action="Index" class="back-circle"><i class="fa fa-arrow-left"></i></a>
+        <div class="cat-page-top-text">
+            <div class="eyebrow">Categories</div>
+            <h1>Add New Category</h1>
+        </div>
+    </div>
+
+    <form asp-action="Create">
+        <div class="cat-form-panel">
+            <div class="cat-form-header">
+                <div class="ph-icon"><i class="fa fa-tags"></i></div>
+                <span>Category Details</span>
+            </div>
+            <div class="cat-form-body">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <label class="field-label">Category Name</label>
+                <input asp-for="CategoryName" class="dark-input" placeholder="e.g. Information Technology" />
+                <span asp-validation-for="CategoryName" class="text-danger" style="font-size:11px;margin-top:6px;display:block;"></span>
+            </div>
+            <div class="cat-form-footer">
+                <button type="submit" class="btn-create-cat">
+                    <i class="fa fa-check"></i> Create Category
+                </button>
+                <a asp-action="Index" class="btn-cancel-dark">
+                    <i class="fa fa-xmark"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

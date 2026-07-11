@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    /* Reset & base styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f9f9f9; color: #333; }
+    a { color: #0077b6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    header { background: #023e8a; color: #fff; padding: 2rem 1rem; text-align: center; }
+    header h1 { font-size: 2.5rem; }
+    header p { font-size: 1.2rem; margin-top: 0.5rem; }
+
+    nav { margin-top: 1rem; }
+    nav a { margin: 0 10px; font-weight: bold; }
+
+    section { padding: 3rem 1rem; max-width: 900px; margin: auto; }
+    h2 { margin-bottom: 1rem; color: #023e8a; }
+
+    .about, .projects, .contact { margin-top: 2rem; }
+
+    /* Projects grid */
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .project { background: #fff; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+    .project:hover { transform: scale(1.03); }
+    .project img { max-width: 100%; border-radius: 6px; }
+
+    footer { text-align: center; padding: 1rem; margin-top: 3rem; background: #eee; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Manika Tamang</h1>
+    <p>Web Developer | Designer | Creator</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      Hello! I'm a passionate web developer who loves building clean, modern, and responsive websites.
+      I specialize in front-end development and enjoy bringing ideas to life in the browser.
+    </p>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project">
+        <img src="Image2.jpg" alt="Project 1">
+        <h3>Project One</h3>
+        <p>A short description of this project. Built with HTML, CSS, and JavaScript.</p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project">
+        <img src="Image2.jpg" alt="Project 2">
+        <h3>Project Two</h3>
+        <p>A short description of this project. Built with React and Node.js.</p>
+        <a href="#">View Project</a>
+      </div>
+      <div class="project">
+        <img src="https://via.placeholder.com/400x200" alt="Project 3">
+        <h3>Project Three</h3>
+        <p>A short description of this project. A mobile-first responsive design.</p>
+        <a href="#">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>If you’d like to work together, feel free to reach out!</p>
+    <p>Email: <a href="mailto:your.email@example.com">manika2077tamang@gmail.com></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Manika T. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

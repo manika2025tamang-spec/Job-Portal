@@ -1,0 +1,53 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+}
+.back{
+    height: 100px;
+    background-color: rgb(174, 62, 208);
+}
+.back2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    color: white;
+    background-color: rgb(14, 12, 15);
+}
+.back3{
+    height: 100px;
+    background-color: rgb(2, 67, 2);
+    background-attachment: fixed;
+    background-image: url(Image2.jpg);
+}
+.side1{
+    background-image: url('Image1.avif');
+    width: 50%;
+    height: 400px;
+    background-color: blue;
+    float: left;
+}
+.side2{
+    background-image: url(../Image2.jpg);
+    width: 50%;
+    height: 400px;
+    background-color: blue;
+    float: right;
+}
+
+.back h1{
+    text-align: center;
+    
+}
+.back2 h1{
+    color: aliceblue;
+}
+.back2 h1{
+    text-align: center;
+}
+
+.border1{
+    height: 300px;
+    width: 300px;
+    background-color: red;
+}

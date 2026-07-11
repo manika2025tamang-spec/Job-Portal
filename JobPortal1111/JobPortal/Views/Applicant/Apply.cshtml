@@ -1,0 +1,331 @@
+﻿@model JobPortal.Models.JobApplicationViewModel
+@{
+    ViewData["Title"] = "Apply for Job";
+    Layout = "~/Views/Shared/_ApplicantLayout.cshtml";
+}
+<style>
+    .apply-wrap {
+        max-width: 620px;
+    }
+
+    .apply-page-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .back-circle {
+        width: 38px;
+        height: 38px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+
+        .back-circle:hover {
+            border-color: #6366F1;
+            color: #6366F1;
+            background: rgba(99,102,241,0.08);
+            text-decoration: none;
+        }
+
+    .apply-page-top-text .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: #6366F1;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 4px;
+    }
+
+    .apply-page-top-text h1 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0;
+    }
+
+    .job-banner {
+        background: var(--bg-card);
+        border: 1px solid rgba(99,102,241,0.2);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .job-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #6366F1, #A78BFA);
+        }
+
+    .job-banner-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        background: rgba(99,102,241,0.1);
+        border: 1px solid rgba(99,102,241,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6366F1;
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .job-banner-position {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 6px;
+    }
+
+    .job-banner-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12.5px;
+        color: var(--text-muted);
+    }
+
+        .job-banner-meta i {
+            color: #6366F1;
+            font-size: 11px;
+            margin-right: 4px;
+        }
+
+    .apply-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .apply-panel-header {
+        padding: 16px 22px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(99,102,241,0.04);
+    }
+
+        .apply-panel-header .ph-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(99,102,241,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6366F1;
+            font-size: 12px;
+        }
+
+        .apply-panel-header span {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+    .apply-panel-body {
+        padding: 22px;
+    }
+
+    .field-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .dark-input {
+        width: 100%;
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        padding: 11px 14px !important;
+        font-size: 13.5px !important;
+        color: var(--text-primary) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        outline: none !important;
+        transition: all 0.2s !important;
+    }
+
+        .dark-input:focus {
+            border-color: #6366F1 !important;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.12) !important;
+        }
+
+        .dark-input::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+    .dark-textarea {
+        width: 100%;
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        font-size: 13.5px !important;
+        color: var(--text-primary) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        outline: none !important;
+        transition: all 0.2s !important;
+        resize: vertical;
+        min-height: 140px;
+    }
+
+        .dark-textarea::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        .dark-textarea:focus {
+            border-color: #6366F1 !important;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.12) !important;
+        }
+
+    .apply-panel-footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 22px;
+        border-top: 1px solid var(--border);
+        background: var(--bg-surface);
+    }
+
+    .btn-submit-app {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 28px;
+        background: linear-gradient(135deg, #6366F1, #A78BFA);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+        box-shadow: 0 4px 14px rgba(99,102,241,0.3);
+    }
+
+        .btn-submit-app:hover {
+            transform: translateY(-1px);
+        }
+
+    .btn-cancel-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 600;
+        text-decoration: none;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+        .btn-cancel-dark:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: none;
+        }
+</style>
+
+<div class="apply-wrap">
+    <div class="apply-page-top">
+        <a asp-controller="Applicant" asp-action="Jobs" class="back-circle"><i class="fa fa-arrow-left"></i></a>
+        <div class="apply-page-top-text">
+            <div class="eyebrow">Application</div>
+            <h1>Apply for Job</h1>
+        </div>
+    </div>
+
+    <div class="job-banner">
+        <div class="job-banner-icon"><i class="fa fa-briefcase"></i></div>
+        <div>
+            <div class="job-banner-position">@Model.Position</div>
+            <div class="job-banner-meta">
+                <span><i class="fa fa-money-bill"></i>Rs. @Model.Salary</span>
+                <span><i class="fa fa-calendar"></i>Deadline: @Model.EndDate?.ToString("MMM dd, yyyy")</span>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["Error"] != null)
+    {
+        <div style="padding:12px 16px;background:rgba(244,63,94,0.08);border:1px solid rgba(244,63,94,0.2);border-radius:10px;color:#F43F5E;font-size:13px;margin-bottom:16px;">
+            <i class="fa fa-circle-exclamation me-2"></i>@TempData["Error"]
+        </div>
+    }
+
+    <form asp-controller="Applicant" asp-action="Apply" method="post">
+        <div class="apply-panel">
+            <div class="apply-panel-header">
+                <div class="ph-icon"><i class="fa fa-pen"></i></div>
+                <span>Your Application Details</span>
+            </div>
+            <div class="apply-panel-body">
+                <input asp-for="JobDescriptionId" type="hidden" />
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="field-label">Full Name</label>
+                        <input asp-for="FullName" class="dark-input" placeholder="Your full name" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="field-label">Date of Birth</label>
+                        <input asp-for="DateOfBirth" type="date" class="dark-input" />
+                    </div>
+                    <div class="col-12">
+                        <label class="field-label">Address</label>
+                        <input asp-for="Address" class="dark-input" placeholder="Your address" />
+                    </div>
+                    <div class="col-12">
+                        <label class="field-label">Cover Letter</label>
+                        <textarea asp-for="CoverLetter" class="dark-textarea"
+                                  placeholder="Write a short cover letter explaining why you are a good fit..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="apply-panel-footer">
+                <button type="submit" class="btn-submit-app">
+                    <i class="fa fa-paper-plane"></i> Submit Application
+                </button>
+                <a asp-controller="Applicant" asp-action="Jobs" class="btn-cancel-dark">
+                    <i class="fa fa-xmark"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,428 @@
+﻿@model JobPortal.Models.JobDescriptionViewModel
+
+@{
+    ViewData["Title"] = "Edit Job";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<style>
+    .jd-edit-wrap {
+        max-width: 860px;
+    }
+
+    .jd-edit-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+    }
+
+    .jd-edit-top-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .back-circle {
+        width: 38px;
+        height: 38px;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 14px;
+        transition: all 0.2s;
+        flex-shrink: 0;
+    }
+
+        .back-circle:hover {
+            border-color: var(--warning);
+            color: var(--warning);
+            background: rgba(245,158,11,0.08);
+            text-decoration: none;
+        }
+
+    .jd-edit-top-text .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--warning);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 4px;
+    }
+
+    .jd-edit-top-text h1 {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin: 0;
+        letter-spacing: -0.5px;
+    }
+
+    .edit-status-badge {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        background: rgba(245,158,11,0.08);
+        border: 1px solid rgba(245,158,11,0.2);
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--warning);
+    }
+
+    /* TWO-COLUMN LAYOUT */
+    .edit-layout {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 16px;
+        align-items: start;
+    }
+
+    .edit-main {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* MAIN PANEL */
+    .edit-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+    }
+
+    .edit-panel-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 15px 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .edit-panel-header .ph-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            background: rgba(245,158,11,0.1);
+            color: var(--warning);
+        }
+
+        .edit-panel-header .ph-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+    .edit-panel-body {
+        padding: 20px;
+    }
+
+    .field-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .dark-input, .dark-textarea {
+        width: 100%;
+        background: var(--bg-surface) !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 10px !important;
+        padding: 11px 14px !important;
+        font-size: 13.5px !important;
+        color: var(--text-primary) !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        outline: none !important;
+        transition: all 0.2s !important;
+    }
+
+        .dark-input::placeholder,
+        .dark-textarea::placeholder {
+            color: var(--text-muted) !important;
+        }
+
+        .dark-input:focus,
+        .dark-textarea:focus {
+            border-color: var(--warning) !important;
+            box-shadow: 0 0 0 3px rgba(245,158,11,0.12) !important;
+            background: rgba(245,158,11,0.03) !important;
+        }
+
+    .dark-textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* SIDEBAR */
+    .edit-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .side-panel {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .side-panel-header {
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .side-panel-body {
+        padding: 16px 18px;
+    }
+
+    .side-field {
+        margin-bottom: 14px;
+    }
+
+        .side-field:last-child {
+            margin-bottom: 0;
+        }
+
+    /* ACTION PANEL */
+    .action-panel {
+        background: var(--bg-card);
+        border: 1px solid rgba(245,158,11,0.2);
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .action-panel-header {
+        padding: 13px 18px;
+        border-bottom: 1px solid rgba(245,158,11,0.15);
+        background: rgba(245,158,11,0.05);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--warning);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .action-panel-body {
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-update-job {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px;
+        background: linear-gradient(135deg, #F59E0B, #F97316);
+        color: white;
+        border: none;
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+        box-shadow: 0 4px 14px rgba(245,158,11,0.3);
+    }
+
+        .btn-update-job:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(245,158,11,0.4);
+        }
+
+    .btn-cancel-dark {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        transition: all 0.2s;
+    }
+
+        .btn-cancel-dark:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            text-decoration: none;
+        }
+
+    .update-notice {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+    }
+
+        .update-notice i {
+            color: var(--warning);
+        }
+</style>
+
+<div class="jd-edit-wrap">
+    <div class="jd-edit-top">
+        <div class="jd-edit-top-left">
+            <a asp-action="Index" class="back-circle"><i class="fa fa-arrow-left"></i></a>
+            <div class="jd-edit-top-text">
+                <div class="eyebrow">Editing Job</div>
+                <h1>Update Job Listing</h1>
+            </div>
+        </div>
+        <div class="edit-status-badge">
+            <i class="fa fa-pen"></i> Edit Mode
+        </div>
+    </div>
+
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input asp-for="JobDescriptionId" hidden />
+
+        <div class="edit-layout">
+            <!-- MAIN COLUMN -->
+            <div class="edit-main">
+                <!-- Job Details -->
+                <div class="edit-panel">
+                    <div class="edit-panel-header">
+                        <div class="ph-icon"><i class="fa fa-briefcase"></i></div>
+                        <div class="ph-title">Job Details</div>
+                    </div>
+                    <div class="edit-panel-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="field-label">Position Title</label>
+                                <input asp-for="Position" class="dark-input" placeholder="e.g. Software Engineer" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="field-label">Sub Category</label>
+                                <input asp-for="SubCategory" class="dark-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirements -->
+                <div class="edit-panel">
+                    <div class="edit-panel-header">
+                        <div class="ph-icon"><i class="fa fa-list-check"></i></div>
+                        <div class="ph-title">Requirements</div>
+                    </div>
+                    <div class="edit-panel-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="field-label">Education</label>
+                                <input asp-for="Education" class="dark-input" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="field-label">Level</label>
+                                <input asp-for="Level" class="dark-input" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="field-label">Experience (yrs)</label>
+                                <input asp-for="Experience" class="dark-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="edit-panel">
+                    <div class="edit-panel-header">
+                        <div class="ph-icon"><i class="fa fa-align-left"></i></div>
+                        <div class="ph-title">Job Description</div>
+                    </div>
+                    <div class="edit-panel-body">
+                        <label class="field-label">Description</label>
+                        <textarea asp-for="Description" class="dark-textarea"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="edit-sidebar">
+                <!-- Schedule -->
+                <div class="side-panel">
+                    <div class="side-panel-header">Schedule</div>
+                    <div class="side-panel-body">
+                        <div class="side-field">
+                            <label class="field-label">Start Date</label>
+                            <input asp-for="StartDate" type="date" class="dark-input" />
+                        </div>
+                        <div class="side-field">
+                            <label class="field-label">End Date</label>
+                            <input asp-for="EndDate" type="date" class="dark-input" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compensation -->
+                <div class="side-panel">
+                    <div class="side-panel-header">Compensation</div>
+                    <div class="side-panel-body">
+                        <div class="side-field">
+                            <label class="field-label">No. of Vacancies</label>
+                            <input asp-for="NoOfVacancy" class="dark-input" />
+                        </div>
+                        <div class="side-field">
+                            <label class="field-label">Salary</label>
+                            <input asp-for="Salary" class="dark-input" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="action-panel">
+                    <div class="action-panel-header">Save Changes</div>
+                    <div class="action-panel-body">
+                        <button type="submit" class="btn-update-job">
+                            <i class="fa fa-check"></i> Update Job
+                        </button>
+                        <a asp-action="Index" class="btn-cancel-dark">
+                            <i class="fa fa-xmark"></i> Discard Changes
+                        </a>
+                        <div class="update-notice">
+                            <i class="fa fa-circle-info"></i> Changes apply immediately
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
